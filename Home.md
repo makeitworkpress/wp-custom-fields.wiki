@@ -80,7 +80,7 @@ By default, the data is stored the id of the registered set of options, customiz
 get_option( 'wp_custom_fields_options' );
 ```
 
-In the example above, possible data returned could be of the following format (if both boxes were not ticked):
+In the example above, the data returned would be in the following format (if both boxes were not ticked):
 ```php
 [
     'checkbox' => [thing_one => false, thing_two => false]
