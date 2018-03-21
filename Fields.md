@@ -39,6 +39,7 @@ The background fields displays an upload field for a custom background image, a 
 
 ### Output of a background field
 The background field stores it's data in the following keys:
+
 | Key | Description |
 | --- | ----------- |
 | color | The background colour value |
