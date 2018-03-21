@@ -12,6 +12,8 @@ Fields are placed in sections, which may reflect a tab or a panel in the Customi
 | -------- | ---- | ----------- |
 | description | string | The description for this section |
 | fields | array | **required** The array of fields belonging to this section |
+| icon | string | The [material icon](https://material.io/icons/) displayed in the tab of this section, for example,``'favorite_border'`` |
+| id | string | **required** The id of this section |
 
 
 &nbsp;
