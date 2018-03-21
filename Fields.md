@@ -39,6 +39,7 @@ Some of the fields are also able to convert their data to css-styling on the fro
 This can be achieved to the adding the following property to a field:
 
 | Property | Type | Description |
+| --- | ---- | ----------- |
 | selector | string or array | The css selector to output styling to, for example ``'.site-header'`` |/
 
 The ``dimensions`` and ``colorpicker`` field also support custom css properties. In that case, the selector property should be formatted as an array in the following manner: ``['selector' => '.css-selector', 'property' => 'background-color']``.
@@ -67,6 +68,7 @@ The border field displays a selection of fields in which you can define a border
 These are the unique properties of a border field:
 
 | Key | Type | Description |
+| --- | ---- | ----------- |
 | borders | string | To have settings for all four border sides. If set to ``'all'``, it will display fields for each side. |
 
 ### Output of a border field
@@ -103,6 +105,7 @@ The button element allows to add a button to which you can bind a custom ajax ac
 These are the unique properties of a button field:
 
 | Key | Type | Description |
+| --- | ---- | ----------- |
 | label | string | The label for the button |
 | message | boolean | Whether to display a message or not. If set to true, it takes the data output from a ajax action. For exampele, it takes the message that an ajax action returns through ''wp_send_json_success()''. |
 | style | string | Any additional button class supported by WordPress, such as ``button-primary`` |
@@ -116,6 +119,7 @@ The checkbox field renders one or more checkboxes.
 These are the unique properties of a checkbox field:
 
 | Key | Type | Description |
+| --- | ---- | ----------- |
 | options | array | The checkboxes that need to be displayed. See below for the accepted format. |
 | style | string | The optional style for a checkbox. Accepts ``'buttonset'`` to display the checkboxes as a set of buttons (particularly useful if you only use icons), ``'switcher'`` or ``'switcher switcher-disable'` to display the checkboxes as a switcher field |
 
@@ -136,6 +140,7 @@ Displays a code input field, using CodeMirror the format the syntax.
 These are the unique properties for a code field:
 
 | Key | Type | Description |
+| --- | ---- | ----------- |
 | mode | string | The [CodeMirror Language Mode](https://codemirror.net/mode/index.html). By default, this is ``'htmlmixed'``. |
 
 
@@ -148,6 +153,7 @@ Renders a colorpicker field, including a color opacity picker by default.
 
 These are the unique properties of a color field:
 | Key | Type | Description |
+| --- | ---- | ----------- |
 | alpha | boolean | If set to ``false``, removes the opacity picker to define the alpha value of the color. |
 
 ### Output of a colorpicker field
@@ -158,7 +164,9 @@ The output is a string containing the ``rgb`` or ``rgba`` value for the selected
 Displays a number field with a unit select field along. By default, these units are common dimensions such as ``px``, ``em`` and so forth. 
 
 These are the unique properties of a dimensions field:
+
 | Key | Type | Description |
+| --- | ---- | ----------- |
 | borders | string | To have settings for all four sides. If set to ``'all'``, it will display fields for each side. |
 | step | float | The steps in the number field of the dimension. By default, this is 1, so only whole values can be entered. If this is set to 0.1 for example, values such as 0.3 are possible. |
 | units | array | Set this to a custom array of units to overwrite the default units. | 
@@ -179,10 +187,14 @@ Displays a divider, which is a field width border. This field does not have any 
 
 &nbsp;
 ## Editor
-These are the unique properties for a background field.
+Displays a TinyMCE editor. 
+
+The output of a editor field is a string of the data stored within the editor field.
 
 &nbsp;
 ## Export
+Displays exportable settings and a field for importing settings.
+
 These are the unique properties for a background field.
 
 &nbsp;
