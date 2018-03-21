@@ -32,8 +32,8 @@ The following properties are common for each field.
 | title | string | The title of this field |
 | type | string | **required** The field type. Supports ``'background'``, ``'border'``, ``'boxshadow'``, ``'button'``, ``'checkbox'``, ``'code'``,, ``'colorpicker'``, ``'dimensions'``, ``'divider'``, ``'editor'``, ``'export'``, ``'gallery'``, ``'heading'``, ``'icons'``, ``'input'``, ``'location'``, ``'media'``, ``'radio'``, ``'repeatable'``,, ``'select'``, ``'slider'``, ``'textarea'``, ``'typography'``  |
 
-&nbps;
-## CSS Properties
+&nbsp;
+## CSS Field Properties
 Some of the fields are also able to convert their data to css-styling on the front-end. Fields which support this feature are ``background``, ``boxshadow``, ``border``, ``colorpicker``, ``dimensions``, ``media`` and ``typography``.
 
 This can be achieved to the adding the following property to a field:
