@@ -1,1 +1,132 @@
-Fields
+WP Custom Fields supports a wide variety of fields which each have their unique properties. These are described on this page. 
+
+&nbsp;
+## Customizer Fields
+Customizer fields have a slightly different approach. You can find their configuration under [Adding Customizer Settings](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings).
+
+&nbsp;
+## Sections Properties
+Fields are placed in sections, which may reflect a tab or a panel in the Customizer. A section has the following properties:
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| description | string | The description for this section |
+| fields | array | **required** The array of fields belonging to this section |
+| icon | string | The [material icon](https://material.io/icons/) displayed in the tab of this section, for example,``'favorite_border'`` |
+| id | string | **required** The id of this section |
+| tabs | boolean | To display the tab of a field. With only having one section, this can be set to false to hide the tabs. Defaults to ``true``. |
+| title | string | The title of this section |
+
+&nbsp;
+## Common Field Properties
+The following properties are common for each field.
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| columns | string | The column width of this field. Accepts ``full``, ``three-fourth``, ``two-third``, ``half``, ``third``, ``fourth``. |
+| default| string or array | The default values for this field. |
+| description | string | The description for this field |
+| id | string | **required** The id of this field |
+| name | string | Optional name for this field. By default, the ``name`` is similar to the ``id``. |
+| placeholder | string | Optional placeholder for this field. Supported by many field types such as input, select and textarea. |
+| title | string | The title of this field |
+| type | string | **required** The field type. Supports ``'background'``, ``'border'``, ``'boxshadow'``, ``'button'``, ``'checkbox'``, ``'code'``,, ``'colorpicker'``, ``'dimensions'``, ``'divider'``, ``'editor'``, ``'export'``, ``'gallery'``, ``'heading'``, ``'icons'``, ``'input'``, ``'location'``, ``'media'``, ``'radio'``, ``'repeatable'``,, ``'select'``, ``'slider'``, ``'textarea'``, ``'typography'``  |
+
+
+&nbsp;
+## Background
+These are the unique properties of a background field.
+
+### Output of a background field
+The background field
+
+&nbsp;
+## Border
+These are the unique properties for a border field.
+
+&nbsp;
+## Boxshadow
+These are the unique properties for a background field.
+
+&nbsp;
+## Button
+These are the unique properties for a background field.
+
+&nbsp;
+## Checkbox
+These are the unique properties for a background field.
+
+&nbsp;
+## Code
+These are the unique properties for a background field.
+
+&nbsp;
+## Colorpicker
+These are the unique properties for a background field.
+
+&nbsp;
+## Dimension
+These are the unique properties for a background field.
+
+&nbsp;
+## Dimensions
+These are the unique properties for a background field.
+
+&nbsp;
+## Divider
+These are the unique properties for a background field.
+
+&nbsp;
+## Editor
+These are the unique properties for a background field.
+
+&nbsp;
+## Export
+These are the unique properties for a background field.
+
+&nbsp;
+## Gallery
+These are the unique properties for a background field.
+
+&nbsp;
+## Heading
+These are the unique properties for a background field.
+
+&nbsp;
+## Icons
+These are the unique properties for a background field.
+
+&nbsp;
+## Input
+These are the unique properties for a background field.
+
+&nbsp;
+## Location
+These are the unique properties for a background field.
+
+&nbsp;
+## Media
+These are the unique properties for a background field.
+
+&nbsp;
+## Radio
+These are the unique properties for a background field.
+
+&nbsp;
+## Repeatable
+These are the unique properties for a background field.
+
+&nbsp;
+## Select
+These are the unique properties for a background field.
+
+&nbsp;
+## Slider
+These are the unique properties for a background field.
+
+&nbsp;
+## Textarea
+These are the unique properties for a background field.
+
+&nbsp;
+## Typography
+These are the unique properties for a background field.
