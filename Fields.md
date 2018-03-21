@@ -47,7 +47,7 @@ The ``dimensions`` and ``colorpicker`` field also support custom css properties.
 ## Background
 The background fields displays an upload field for a custom background image, a colorpicker and some select fields to choose the repeat, attachment, size and position of your background field.
 
-### Data structure for a background field
+### Output of a background field
 The background field stores its data in the following keys:
 
 | Key | Description |
@@ -129,23 +129,53 @@ Checkbox options need to be put in the following format. Either label or icon or
 ### Output of a checkbox field
 The data from checkbox is stored as an array, where each key reflects the key as registered under the ``options`` property. If a checkbox is checked, such a key has a value of ``true``, otherwise it is ``false``. 
 
-
-
 &nbsp;
 ## Code
-These are the unique properties for a background field.
+Displays a code input field, using CodeMirror the format the syntax.
+
+These are the unique properties for a code field:
+
+| Key | Type | Description |
+| mode | string | The [CodeMirror Language Mode](https://codemirror.net/mode/index.html). By default, this is ``'htmlmixed'``. |
+
+
+### Output of a code field
+The output is a string of the contents of the code field.
 
 &nbsp;
 ## Colorpicker
-These are the unique properties for a background field.
+Renders a colorpicker field, including a color opacity picker by default.
+
+These are the unique properties of a color field:
+| Key | Type | Description |
+| alpha | boolean | If set to ``false``, removes the opacity picker to define the alpha value of the color. |
+
+### Output of a colorpicker field
+The output is a string containing the ``rgb`` or ``rgba`` value for the selected color.
 
 &nbsp;
 ## Dimensions
-These are the unique properties for a background field.
+Displays a number field with a unit select field along. By default, these units are common dimensions such as ``px``, ``em`` and so forth. 
+
+These are the unique properties of a dimensions field:
+| Key | Type | Description |
+| borders | string | To have settings for all four sides. If set to ``'all'``, it will display fields for each side. |
+| step | float | The steps in the number field of the dimension. By default, this is 1, so only whole values can be entered. If this is set to 0.1 for example, values such as 0.3 are possible. |
+| units | array | Set this to a custom array of units to overwrite the default units. | 
+
+### Output of a dimension field
+The data from a border field is stored in the following keys:
+
+| Key | Description |
+| --- | ----------- |
+| amount | The numerical value for the dimension |
+| unit | The unit for the dimension, such as ``'px'`` |
+
+If the borders property is set to all, the above data is stored under ``top``, ``right``, ``left`` and ``bottom`` keys respectively.
 
 &nbsp;
 ## Divider
-These are the unique properties for a background field.
+Displays a divider, which is a field width border. This field does not have any unique properties nor output.
 
 &nbsp;
 ## Editor
