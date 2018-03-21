@@ -183,7 +183,7 @@ If the borders property is set to all, the above data is stored under ``top``, `
 
 &nbsp;
 ## Divider
-Displays a divider, which is a field width border. This field does not have any unique properties nor output.
+Displays a divider, which is a field width border. This field does not have unique properties nor output.
 
 &nbsp;
 ## Editor
