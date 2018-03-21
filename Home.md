@@ -1,13 +1,13 @@
-Welcome to the wp-custom-fields wiki! We are glad that you are considering to use WP Custom Fields in your next WordPress development project. 
+Welcome to the wp-custom-fields wiki! We are glad that you are considering to use WP Custom Fields for your next WordPress development project. 
 
 The wp custom fields framework is an options framework for WordPress aimed at speeding-up plug-in and theme development.
 
 WP Custom Fields allows you to:
-* Add **custom option pages** in the admin dashboard
+* Add **custom options pages** in the admin dashboard
 * Add **custom meta boxes** to posts, taxonomies and users
 * Add (custom) **customizer fields** and panels
 
-Options are devided into sections, which are tabbed by default.
+Options are divided into sections, which are tabbed by default.
 
 &nbsp;
 ## Installation
@@ -64,6 +64,25 @@ $fields->add( 'options', array(
 How to [add custom metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes), [option pages](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Option-Pages) or [customizer settings](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings) is explained on their respective pages in the wiki.
 
 The possible parameters for each section and field are explained in the [fields page](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields).
+
+&nbsp;
+## Retrieving Stored Values.
+The custom fields obviously allow storing custom data to the database.
+
+By default, the data is stored the id of the registered set of options, customizer settings or metaboxes. In the above example, the data saved can be retrieved by:
+
+For a metabox, data can be accessed by default through: 
+```php
+get_post_meta( $id, 'id_of_your_metaboxes', true);
+```
+
+More options for accessing metabox data can be found under How to [Adding Custom Metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes).
+
+For customizer settings, this can be done by default in the following way:
+```php
+get_theme_mod( 'id_of_your_customizer_settings' );
+```
+
 
 
 
