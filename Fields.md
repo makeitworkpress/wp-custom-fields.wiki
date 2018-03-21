@@ -32,13 +32,22 @@ The following properties are common for each field.
 | title | string | The title of this field |
 | type | string | **required** The field type. Supports ``'background'``, ``'border'``, ``'boxshadow'``, ``'button'``, ``'checkbox'``, ``'code'``,, ``'colorpicker'``, ``'dimensions'``, ``'divider'``, ``'editor'``, ``'export'``, ``'gallery'``, ``'heading'``, ``'icons'``, ``'input'``, ``'location'``, ``'media'``, ``'radio'``, ``'repeatable'``,, ``'select'``, ``'slider'``, ``'textarea'``, ``'typography'``  |
 
+&nbps;
+## CSS Properties
+Some of the fields are also able to convert their data to css-styling on the front-end. Fields which support this feature are ``background``, ``boxshadow``, ``border``, ``colorpicker``, ``dimensions``, ``media`` and ``typography``.
+
+This can be achieved to the adding the following property to a field:
+| Property | Type | Description |
+| selector | string or array | The css selector to output styling to, for example ``'.site-header'`` |/
+
+The ``dimensions`` and ``colorpicker`` field also support custom css properties. In that case, the selector property should be formatted as an array in the following manner: ``['selector' => '.css-selector', 'property' => 'background-color']``.
 
 &nbsp;
 ## Background
 The background fields displays an upload field for a custom background image, a colorpicker and some select fields to choose the repeat, attachment, size and position of your background field.
 
-### Output of a background field
-The background field stores it's data in the following keys:
+### Data structure for a background field
+The background field stores its data in the following keys:
 
 | Key | Description |
 | --- | ----------- |
@@ -55,6 +64,8 @@ The background field stores it's data in the following keys:
 The border field displays a selection of fields in which you can define a border
 
 These are the unique properties of a border field.
+| Key | Type | Description |
+| --- | ---- | ----------- |
 
 ### Output of a border field
 
