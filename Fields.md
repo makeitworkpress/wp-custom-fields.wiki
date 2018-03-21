@@ -14,6 +14,7 @@ Fields are placed in sections, which may reflect a tab or a panel in the Customi
 | fields | array | **required** The array of fields belonging to this section |
 | icon | string | The [material icon](https://material.io/icons/) displayed in the tab of this section, for example,``'favorite_border'`` |
 | id | string | **required** The id of this section |
+| tabs | boolean | To display the tab of a field. With only having one section, this can be set to false to hide the tabs. Defaults to ``true``. |
 
 
 &nbsp;
