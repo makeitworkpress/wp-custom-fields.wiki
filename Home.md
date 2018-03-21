@@ -79,6 +79,13 @@ By default, the data is stored the id of the registered set of options, customiz
 get_option( 'wp_custom_fields_options' );
 ```
 
+In the example above, possible data returned could be of the following format (if both boxes were not ticked):
+```php
+[
+    'checkbox' => [thing_one => false, thing_two => false]
+]
+```
+
 For a metabox, data can be accessed by default through the following example, where ``'id_of_your_metaboxes'`` is the top level id for your registered metaboxes: 
 ```php
 get_post_meta( $id, 'id_of_your_metaboxes', true );
