@@ -64,26 +64,72 @@ The background field stores its data in the following keys:
 ## Border
 The border field displays a selection of fields in which you can define a border
 
-These are the unique properties of a border field.
+These are the unique properties of a border field:
+
 | Key | Type | Description |
 | borders | string | To have settings for all four border sides. If set to ``'all'``, it will display fields for each side. |
 
 ### Output of a border field
-The data from a border is stored in the following keys
+The data from a border field is stored in the following keys:
 
-If the borders property is set to all, the data is stored under ``top``, ``right``, ``left`` and ``bottom`` keys respectively.
+| Key | Description |
+| --- | ----------- |
+| color | The color of the border |
+| style | The style of the border, such as ``'dotted'`` |
+| width | The width of the border, defined as ``['amount' => '', 'unit' => '']`` |
+
+If the borders property is set to all, the above data is stored under ``top``, ``right``, ``left`` and ``bottom`` keys respectively.
 
 &nbsp;
 ## Boxshadow
-These are the unique properties for a background field.
+Displays a selection of fields for saving boxshadow settings.
+
+### Output of a boxshadow field
+The data from a boxshadow field is stored in the following keys:
+
+| Key | Description |
+| --- | ----------- |
+| x | The x-offset of the boxshadow as a numerical value |
+| y | The y-offset of the boxshadow as a numerical value  |
+| blur | The blur of the boxshadow as a numerical value |
+| spread | The spread of the boxshadow as a numerical value |
+| type | The boxshadow type, such as ``'inset'`` |
+
 
 &nbsp;
 ## Button
-These are the unique properties for a background field.
+The button element allows to add a button to which you can bind a custom ajax action. This action is performed upon clicking the button.
+
+These are the unique properties of a button field:
+
+| Key | Type | Description |
+| label | string | The label for the button |
+| message | boolean | Whether to display a message or not. If set to true, it takes the data output from a ajax action. For exampele, it takes the message that an ajax action returns through ''wp_send_json_success()''. |
+| style | string | Any additional button class supported by WordPress, such as ``button-primary`` |
+
+The button field does not store any data by default.
 
 &nbsp;
 ## Checkbox
-These are the unique properties for a background field.
+The checkbox field renders one or more checkboxes. 
+
+These are the unique properties of a checkbox field:
+
+| Key | Type | Description |
+| options | array | The checkboxes that need to be displayed. See below for the accepted format. |
+| style | string | The optional style for a checkbox. Accepts ``'buttonset'`` to display the checkboxes as a set of buttons (particularly useful if you only use icons), ``'switcher'`` or ``'switcher switcher-disable'` to display the checkboxes as a switcher field |
+
+Checkbox options need to be put in the following format. Either label or icon or optional, but one of them should be present.
+```php
+[
+    'checkbox_id' => ['label' => 'Label for this checkbox', 'icon' => 'material_icon']
+]
+```
+
+### Output of a checkbox field
+The data from checkbox is stored as an array, where each key reflects the key as registered under the ``options`` property. If a checkbox is checked, such a key has a value of ``true``, otherwise it is ``false``. 
+
+
 
 &nbsp;
 ## Code
