@@ -1,4 +1,4 @@
-WP Custom Fields supports a wide variety of fields which each have their unique properties. These are described on this page. 
+WP Custom Fields supports a wide variety of fields which each have their unique properties. These are described on this page. Some fields store their data in an array of data, which is also elaborated under each field.
 
 &nbsp;
 ## Customizer Fields
