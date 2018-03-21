@@ -25,8 +25,8 @@ $fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance();
 More information on modifying this instance can be found on the [Instance Page](https://github.com/makeitworkpress/wp-custom-fields/wiki/Modifying-The-Instance) of this wiki.
 
 &nbsp;
-## Adding Option Fields
-This is a basic example of adding an option screen to our admin dashboard menu using the previous instance.
+## Adding Custom Fields
+This is a basic example of adding an option page to our admin dashboard menu using the previous instance.
 ```php
 $fields->add( 'options', array(
     'class'         => 'tabs-left',
