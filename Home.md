@@ -93,7 +93,7 @@ For a metabox, data can be accessed by default through the following example, wh
 get_post_meta( $id, 'id_of_your_metaboxes', true );
 ```
 
-More options for accessing metabox data can be found under How to [Adding Custom Metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes).
+More options for accessing metabox data can be found under [Adding Custom Metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes).
 
 ### Customizer Settings
 For customizer settings, this can be done by default in the following way, where ``'id_of_your_customizer_settings'`` is the top level id for your registered customizer settings:
