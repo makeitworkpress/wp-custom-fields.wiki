@@ -74,6 +74,7 @@ The possible parameters for each section and field are explained in the [fields 
 ## Retrieving Stored Values
 The custom fields obviously allow storing custom data to the database.
 
+### Option Pages
 By default, the data is stored the id of the registered set of options, customizer settings or metaboxes. In the above example, the data saved can be retrieved by:
 ```php
 get_option( 'wp_custom_fields_options' );
@@ -86,6 +87,7 @@ In the example above, possible data returned could be of the following format (i
 ]
 ```
 
+### Custom Metaboxes
 For a metabox, data can be accessed by default through the following example, where ``'id_of_your_metaboxes'`` is the top level id for your registered metaboxes: 
 ```php
 get_post_meta( $id, 'id_of_your_metaboxes', true );
@@ -93,6 +95,7 @@ get_post_meta( $id, 'id_of_your_metaboxes', true );
 
 More options for accessing metabox data can be found under How to [Adding Custom Metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes).
 
+### Customizer Metaboxes
 For customizer settings, this can be done by default in the following way, where ``'id_of_your_customizer_settings'`` is the top level id for your registered customizer settings:
 ```php
 get_theme_mod( 'id_of_your_customizer_settings' );
