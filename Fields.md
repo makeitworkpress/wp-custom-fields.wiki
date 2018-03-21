@@ -37,6 +37,7 @@ The following properties are common for each field.
 Some of the fields are also able to convert their data to css-styling on the front-end. Fields which support this feature are ``background``, ``boxshadow``, ``border``, ``colorpicker``, ``dimensions``, ``media`` and ``typography``.
 
 This can be achieved to the adding the following property to a field:
+
 | Property | Type | Description |
 | selector | string or array | The css selector to output styling to, for example ``'.site-header'`` |/
 
@@ -65,9 +66,12 @@ The border field displays a selection of fields in which you can define a border
 
 These are the unique properties of a border field.
 | Key | Type | Description |
-| --- | ---- | ----------- |
+| borders | string | To have settings for all four border sides. If set to ``'all'``, it will display fields for each side. |
 
 ### Output of a border field
+The data from a border is stored in the following keys
+
+If the borders property is set to all, the data is stored under ``top``, ``right``, ``left`` and ``bottom`` keys respectively.
 
 &nbsp;
 ## Boxshadow
