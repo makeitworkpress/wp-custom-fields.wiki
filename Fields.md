@@ -15,7 +15,7 @@ Fields are placed in sections, which may reflect a tab or a panel in the Customi
 | icon | string | The [material icon](https://material.io/icons/) displayed in the tab of this section, for example,``'favorite_border'`` |
 | id | string | **required** The id of this section |
 | tabs | boolean | To display the tab of a field. With only having one section, this can be set to false to hide the tabs. Defaults to ``true``. |
-
+| title | string | The title of this section |
 
 &nbsp;
 ## Common Field Properties
