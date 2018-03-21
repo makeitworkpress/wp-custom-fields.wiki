@@ -22,6 +22,11 @@ Before you can add fields, you have to create an instance of the WP_Custom_Field
 $fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance();
 ```
 
+If you are going to use the location field, you have to add your google maps api key to the instance in the following way:
+```php
+$fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance( array('google_maps_key' => 'your_google_maps_key') );
+```
+
 More information on modifying this instance can be found on the [Instance Page](https://github.com/makeitworkpress/wp-custom-fields/wiki/Modifying-The-Instance) of this wiki.
 
 &nbsp;
