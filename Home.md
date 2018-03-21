@@ -83,7 +83,7 @@ get_option( 'wp_custom_fields_options' );
 In the example above, the data returned would be in the following format (if both boxes were not ticked):
 ```php
 [
-    'checkbox' => [thing_one => false, thing_two => false]
+    'checkbox' => ['thing_one' => false, 'thing_two' => false]
 ]
 ```
 
