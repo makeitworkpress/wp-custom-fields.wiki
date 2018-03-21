@@ -66,7 +66,7 @@ How to [add custom metaboxes](https://github.com/makeitworkpress/wp-custom-field
 The possible parameters for each section and field are explained in the [fields page](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields).
 
 &nbsp;
-## Retrieving Stored Values.
+## Retrieving Stored Values
 The custom fields obviously allow storing custom data to the database.
 
 By default, the data is stored the id of the registered set of options, customizer settings or metaboxes. In the above example, the data saved can be retrieved by:
