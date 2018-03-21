@@ -35,14 +35,27 @@ The following properties are common for each field.
 
 &nbsp;
 ## Background
-These are the unique properties of a background field.
+The background fields displays an upload field for a custom background image, a colorpicker and some select fields to choose the repeat, attachment, size and position of your background field.
 
 ### Output of a background field
-The background field
+The background field stores it's data in the following keys:
+| Key | Description |
+| --- | ----------- |
+| color | The background colour value |
+| upload | The attachment id for the uploaded background |
+| repeat | The repeat value for the background, such as ``'no-repeat'`` |
+| attachment | The attachment of the background, such as ``'fixed'`` |
+| size | The size of the background, such as ``'cover'`` |
+| position | The position of the background, such as ``'center top'`` |
+
 
 &nbsp;
 ## Border
-These are the unique properties for a border field.
+The border field displays a selection of fields in which you can define a border
+
+These are the unique properties of a border field.
+
+### Output of a border field
 
 &nbsp;
 ## Boxshadow
@@ -65,10 +78,6 @@ These are the unique properties for a background field.
 These are the unique properties for a background field.
 
 &nbsp;
-## Dimension
-These are the unique properties for a background field.
-
-&nbsp;
 ## Dimensions
 These are the unique properties for a background field.
 
@@ -82,10 +91,6 @@ These are the unique properties for a background field.
 
 &nbsp;
 ## Export
-These are the unique properties for a background field.
-
-&nbsp;
-## Gallery
 These are the unique properties for a background field.
 
 &nbsp;
