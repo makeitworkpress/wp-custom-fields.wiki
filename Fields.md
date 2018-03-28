@@ -1,5 +1,7 @@
 WP Custom Fields supports a wide variety of fields which each have their unique properties. These are described on this page. Some fields store their data in an array of data, which is also elaborated under each field.
 
+If you want to see how this looks like in actual code, head to [the examples page](https://github.com/makeitworkpress/wp-custom-fields/wiki/Examples).
+
 &nbsp;
 ## Customizer Fields
 Customizer fields have a slightly different approach. You can find their configuration under [Adding Customizer Settings](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings).
@@ -48,7 +50,10 @@ The ``dimensions`` and ``colorpicker`` field also support custom css properties.
 ## Background
 The background fields displays an upload field for a custom background image, a colorpicker and some select fields to choose the repeat, attachment, size and position of your background field.
 
-### Output of a background field
+### Unique Properties
+The background field does not have any unique properties.
+
+### Output of a Background Field
 The background field stores its data in the following keys:
 
 | Key | Description |
@@ -72,7 +77,7 @@ These are the unique properties of a border field:
 | --- | ---- | ----------- |
 | borders | string | To have settings for all four border sides. If set to ``'all'``, it will display fields for each side. |
 
-### Output of a border field
+### Output of a Border Field
 The data from a border field is stored in the following keys:
 
 | Key | Description |
@@ -87,7 +92,10 @@ If the borders property is set to all, the above data is stored under ``top``, `
 ## Boxshadow
 Displays a selection of fields for saving boxshadow settings.
 
-### Output of a boxshadow field
+### Unique Properties
+The boxshadow field does not have any unique properties.
+
+### Output of a Boxshadow Field
 The data from a boxshadow field is stored in the following keys:
 
 | Key | Description |
@@ -112,6 +120,7 @@ These are the unique properties of a button field:
 | message | boolean | Whether to display a message or not. If set to true, it takes the data output from a ajax action. For exampele, it takes the message that an ajax action returns through ''wp_send_json_success()''. |
 | style | string | Any additional button class supported by WordPress, such as ``button-primary`` |
 
+### Output of a Button Field
 The button field does not store any data by default.
 
 &nbsp;
@@ -133,7 +142,7 @@ Checkbox options need to be put in the following format. Either label or icon or
 ]
 ```
 
-### Output of a checkbox field
+### Output of a Checkbox Field
 The data from checkbox is stored as an array, where each key reflects the key as registered under the ``options`` property. If a checkbox is checked, such a key has a value of ``true``, otherwise it is ``false``. 
 
 &nbsp;
@@ -148,7 +157,7 @@ These are the unique properties for a code field:
 | mode | string | The [CodeMirror Language Mode](https://codemirror.net/mode/index.html). By default, this is ``'htmlmixed'``. |
 
 
-### Output of a code field
+### Output of a Code Field
 The output is a string of the contents of the code field.
 
 &nbsp;
@@ -162,7 +171,7 @@ These are the unique properties of a color field:
 | --- | ---- | ----------- |
 | alpha | boolean | If set to ``false``, removes the opacity picker to define the alpha value of the color. |
 
-### Output of a colorpicker field
+### Output of a Colorpicker Field
 The output is a string containing the ``rgb`` or ``rgba`` value for the selected color.
 
 &nbsp;
@@ -178,7 +187,7 @@ These are the unique properties of a dimensions field:
 | step | float | The steps in the number field of the dimension. By default, this is 1, so only whole values can be entered. If this is set to 0.1 for example, values such as 0.3 are possible. |
 | units | array | Set this to a custom array of units to overwrite the default units. | 
 
-### Output of a dimension field
+### Output of a Dimensions Field
 The data from a border field is stored in the following keys:
 
 | Key | Description |
@@ -194,9 +203,12 @@ Displays a divider, which is a field width border. This field does not have uniq
 
 &nbsp;
 ## Editor
-Displays a TinyMCE editor. This field does not have any unique properties.
+Displays a TinyMCE editor. 
 
-### Output of an editor field
+### Unique Properties
+This field does not have any unique properties.
+
+### Output of an Editor Field
 The output of an editor field is a string of the data stored within the editor field.
 
 &nbsp;
@@ -210,7 +222,7 @@ These are the unique properties of the export field.
 | --- | ---- | ----------- |
 | option_id | string | To option key to which your data is stored. Most times, this is equal to the ID of your group of options. If your field is a metabox, it will automatically grab the meta data where the meta key matches the option_id. |
 
-### Output of a export field
+### Output of a Export Field
 The export field does not save any additional data, but pulls the data from your defined options ID.
 
 &nbsp;
@@ -224,7 +236,8 @@ These are the unique properties of the heading field.
 | --- | ---- | ----------- |
 | subtitle | string | Adds an optional subtitle under the heading. |
 
-The heading does not save any data.
+### Output of a Heading Field
+The heading field does not save any data.
 
 &nbsp;
 ## Icons
@@ -237,7 +250,7 @@ These are the unique properties of the icons field.
 | --- | ---- | ----------- |
 | multiple | boolean | Whether one can select just one or multiple icons. |
 
-### Output of an icons field
+### Output of an Icons Field
 The data is stored either as an array with the names of the selected icons or a string with the name of one icon.
 
 &nbsp;
@@ -254,37 +267,155 @@ These are the unique properties of an input field.
 | step | int | The steps in which a value can be increased, for example ``1`` or ``0.1``. Used for ``number`` and ``range`` input types. |
 | subtype | int | The optional HTML5 input type. Supports ``email``, ``number``, ``range``, ``tel``, ``text``, ``url``. |
 
-### Output of an input field
+### Output of an Input Field
 The data is stored as a string.
 
 &nbsp;
 ## Location
-These are the unique properties of a background field.
+Displays a google map with an autosuggest field in which a location can be entered. Also, the street address, house number, postal code and city can be entered manually. This field requires to have a [Google Maps API key registered](https://github.com/makeitworkpress/wp-custom-fields/wiki#create-a-instance) upon initialization of the framework.
+
+### Unique Properties
+This field does not have any unique properties.
+
+### Output of a Location Field
+The data of a location field is stored as an array with the following keys:
+
+| Key | Description |
+| --- | ----------- |
+| city | The city of the given address |
+| lat | The latitude of the given address |
+| lng | The longitude of the given address |
+| number | The optional house number of the given address |
+| postal_code | The optional postal code of the given address |
+| street | The optional street of the given address |
+
 
 &nbsp;
 ## Media
-These are the unique properties of a background field.
+Displays a field where one or multiple pieces of media, such as images or video, can be uploaded. It opens up a WordPress Media Modal in which media can be uploaded.
+
+### Unique Properties
+These are the unique properties of a media field.
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| add | string | The text that is displayed to add new media. Defaults to ``__('Add', 'wp-custom-fields')``. |
+| button | string | The text on the button in the media model. Defaults to ``__('Insert', 'wp-custom-fields')``. |
+| multiple | boolean | Whether to allow multiple uploads or only one |
+| subtype | string | The optional type of media that is allowed. By default, all types are supported. Also supports mime types such as ``video``, ``image``, ``audio``, ``application,`` or any of [the mime types supported by WordPress](https://gist.github.com/leichim/4d9e6bda3941b7c5782ded0313a2a4ec).  |
+| title | string | The title of the media modal. Defaults to ``__('Add Media', 'wp-custom-fields')``. |
+| url | boolean | Whether to display media urls or not |
+
+### Output of a Media Field
+The media field saves data as a comma seperated string of attachment ids. 
+This will be only one id if multiple is set to false.
 
 &nbsp;
 ## Radio
-These are the unique properties of a background field.
+The radio field displays a set of radio buttons
+
+### Unique Properties
+These are the unique properties of a radio field:
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| options | array | The checkboxes that need to be displayed. See below for the accepted format. |
+| style | string | The optional style for a radio field. Accepts ``'buttonset'`` to display the radio buttons as a set of buttons (if only icons are used), ``'switcher'`` or ``'switcher switcher-disable'` to display the radio buttons as a switcher field |
+
+Radio field options need to be put in the following format. Either label or icon or optional, but one of them should be present.
+```php
+[
+    'radio_id' => ['label' => 'Label for this radio button', 'icon' => 'material_icon'],
+    'radio_id_2' => ['label' => 'Label for this radio button', 'icon' => 'material_icon'],
+]
+```
+
+### Output of a Radio Field
+The data from radio button is stored as a string, where the string matches the selected button.
 
 &nbsp;
 ## Repeatable
-These are the unique properties of a background field.
+Displays a group of fields which can be repeated.
+
+### Unique Properties
+These are the unique properties of a repeatable field:
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| add | string | The label for adding a group. Defaults to ``__('Add Group', 'wp-custom-fields')``. |
+| remove | string | The label for removing a group. Defaults to ``__('Remove Group', 'wp-custom-fields')``. |
+| closed | boolean | If set to true, collapes a repeatable group by default. |
+| fields | array | The fields that are in the repeatable group. These are added in the same way as fields are added to sections. |
+
+### Output of a Repeatable Field
+The data of a repeatable field is stored as an array, where each key represents the values of the fields of that particular group.
 
 &nbsp;
 ## Select
-These are the unique properties of a background field.
+The select field shows a dropdown select field. A select field may also load a host of custom posts.
+
+### Unique Properties
+These are the unique properties of a select field:
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| multiple | boolean | Whether to allow the selection of multiple options or not. |
+| options | array | The array of options formatted as ``[option_value => __(Option Label)]`` |
+| source | string | Loads an array of post as options if set to the name of a post type, such as ``post``.  |
+
+### Output of a Select Field
+The data for this field is saved as a string, or as an array of option values if multiple is set to true.
 
 &nbsp;
 ## Slider
-These are the unique properties of a background field.
+The slider field displays a range slider.
+
+### Unique Properties
+These are the unique properties of a slider field:
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| max | int | The maximum value of the slider |
+| min | int | The minimum value of the slider |
+| step | int | The steps into which the slider can increase, such as ``0.5`` |
+
+### Output of a Slider Field
+The data for this field stored is a numeric value.
 
 &nbsp;
 ## Textarea
-These are the unique properties of a background field.
+Displays a textarea field.
+
+### Unique Properties
+These are the unique properties of a textarea field:
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| cols | int | The cols attribute of this textarea. Defaults to ``70``. |
+| rows | int | The rows attribute of this textarea. Defaults to ``7``. |
+
+### Output of a Textarea Field
+The data for this field stored is stored as a text string.
 
 &nbsp;
 ## Typography
-These are the unique properties of a background field.
+Displays a field with typograph settings, such as color, font, font-size, line-height, font-style, test-align, text-transform and font-weight. If this field also influences styling (meaning the selector property has been set), it will show a field to load all font styles on the front-end.
+
+### Unique Properties
+The Typography Field does not have any unique properties (yet).
+
+### Output of the Typography Field
+The data for the typography field is stored as an array with the following keys:
+
+| Key | Description |
+| --- | ----------- |
+| color | The color of the font. |
+| font | The selected font-family. |
+| font_weight | The selected font-weight. |
+| italic | The italic font-style of the font. Empty if not set. |
+| line_spacing | The line-height of the font, stored in the keys ``amount`` (the value) and ``unit`` (the unit, such as px). |
+| load | If extra fonts are loaded for italic or normal sets, in the format of the keys ``italic`` and ``normal``. |
+| size | The size of the font, stored in the keys ``amount`` (the value) and ``unit`` (the unit, such as px). |
+| text_align | The alignment of the font, either ``left``, ``right``, ``center`` or ``justify`. |
+| underline | The text-decoration of underline for the font. Empty if not set. |
+| uppercase | The uppercase transformation of the font. Empty if not set. |
