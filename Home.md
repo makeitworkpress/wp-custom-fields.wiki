@@ -18,7 +18,7 @@ Include the src code within your theme or plugin. Load the required files using 
 If you are not using an autoloader, you have to manually require all .php files within the src/ and src/fields/ folder.
 
 &nbsp;
-## Create a instance
+## Create an Instance
 Before you can add fields, you have to create an instance of the WP_Custom_Fields framework in the following manner:
 ```php
 $fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance();
