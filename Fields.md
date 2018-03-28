@@ -1,6 +1,6 @@
 WP Custom Fields supports a wide variety of fields which each have their unique properties. These are described on this page. Some fields store their data in an array of data, which is also elaborated under each field.
 
-If you want to see how this looks like in actual code, head to [the examples page](https://github.com/makeitworkpress/wp-custom-fields/wiki/Examples).
+If you want to see how this looks like in actual code, head to the examples on the pages for [Adding Options Pages](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Options-Pages), [Adding Custom Metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes) or [Adding Customizer Settings](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings).
 
 &nbsp;
 ## Customizer Fields
