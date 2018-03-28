@@ -1,4 +1,4 @@
-Use these examples as a reference to set-up fields if you get stuck.
+Use these examples as a reference to set-up fields. It's always good to look to existing code to see how a thing should be set up.
 
 &nbsp;
 ## Options Page
