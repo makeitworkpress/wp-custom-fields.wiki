@@ -20,6 +20,8 @@ On the highest level, an options field may have the following keys.
 | type | string | The type of meta box to add. Accepts ``'post'``, ``'term'`` or ``'user'``. Defaults to ``'post'``. |
 | taxonomy | string | The taxonomy to add the metabox to. Required if type is ``'term'``. |
 | single | boolean | If this value is set to true, saves the values by each field id instead of the id of the metabox. Thus, the value of each field are saved under their own metakey. |
+| class | string | An optional class for this page. Also supports ``'tabs-left'`` to display tabs to the left. |
+| sections | array | The sections, which each have a group of fields. |
 
 &nbsp;
 ## Retrieving Custom Metadata
