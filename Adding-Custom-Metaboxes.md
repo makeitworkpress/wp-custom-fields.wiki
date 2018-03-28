@@ -8,7 +8,7 @@ $fields->add( 'meta', $values );
 
 &nbsp;
 ## Group Setting Properties
-On the highest level, an options field may have the following keys. 
+On the highest level, a metabox may have the following keys. 
 
 | key | type | description |
 | --- | ---- | ----------- |
