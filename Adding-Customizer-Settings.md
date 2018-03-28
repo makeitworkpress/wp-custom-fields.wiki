@@ -2,6 +2,7 @@ Customizer Settings are added in a similar manner as Metaboxes and Options Pages
 
 &nbsp;
 ## Group Setting Properties
+On the highest level, a customizer may have the following properties:
 
 | key | type | description |
 | --- | ---- | ----------- |
