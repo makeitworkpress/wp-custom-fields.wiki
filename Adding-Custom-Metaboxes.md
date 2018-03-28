@@ -34,7 +34,7 @@ $fields->add( 'meta', array(
     'id'        => 'wp_custom_fields_meta',
     'title'     => __('Page Options', 'wp-custom-fields'),
     'screen'    => array('page', 'post'),
-    'single'    => true,
+    'single'    => false,
     'type'      => 'post',
     'context'   => 'normal',
     'priority'  => 'default',
