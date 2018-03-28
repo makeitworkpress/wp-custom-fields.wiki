@@ -7,7 +7,7 @@ The framework utilizes some actions and filter hooks to which custom code may be
 | ``'wcf_before_field'`` | ``$field`` The field properties | Hooks just before a field is rendered |
 | ``'wcf_after_field'`` | ``$field`` The field properties | Hooks just after a field is rendered |
 
-
+&nbsp;
 ## Filters
 The filters allow to add custom icons, fonts, modify outputs of fields and saved values and prevent the enqueueing of scripts. 
 
