@@ -21,6 +21,34 @@ On the highest level, an options field may have the following keys.
 | taxonomy | string | The taxonomy to add the metabox to. Required if type is ``'term'``. |
 | single | boolean | If this value is set to true, saves the values by each field id instead of the id of the metabox. Thus, the value of each field are saved under their own metakey. |
 
+&nbsp;
+## Retrieving Custom Metadata
+This section explains how to retrieve custom metadata.
+
+### For Posts, Pages and Custom Posts
+If type is set to ``'post'``, data can be retrieved in the following way, where ``$post_id`` is the id for the post.
+```php
+$meta = get_post_meta( $post_id, 'metabox_id', true );
+```
+
+If the single value is set to true, the value of each field is stored under a seperate key. This also counts for terms and users.
+```php
+$meta = get_post_meta( $post_id, 'field_id', true );
+```
+
+### For Terms
+If type is set to ``'term'``, data can be retrieved in the following way, where ``$term_id`` is the id for the term.
+
+```php
+$meta = get_post_meta( $term_id, 'metabox_id', true );
+```
+
+### For Users
+If type is set to ``'user'``, data can be retrieved in the following way, where ``$user_id`` is the id for the user.
+
+```php
+$meta = get_post_meta( $user_id, 'metabox_id', true );
+```
 
 &nbsp;
 ## Example
