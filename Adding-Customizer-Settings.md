@@ -99,6 +99,7 @@ If selector is not a string, it accepts the following properties:
 
 If the selector key is a string
 
+&nbsp;
 ## Examples
 The following examples show how to actually add customizer sections and panels.
 
