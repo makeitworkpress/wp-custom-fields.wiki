@@ -260,3 +260,49 @@ $fields->add( 'meta', array(
 ) );
 ```
 
+The following example adds a metabox to the user profiles:
+$fields->add( 'meta', array(
+    'id'        => 'wp_custom_fields_meta_2',
+    'title'     => __('Metabox 2', 'wp-custom-fields'),
+    'type'      => 'user',
+    'sections'  => array(
+        array(
+            'id'        => 'section_3',
+            'title'     => __('Section Three', 'wp-custom-fields'),
+            'icon'      => 'camera_enhance',
+            'fields'    => array(
+                array (
+                    'id'            => 'text_field_value_5',
+                    'title'         => __('Example Title', 'wp-custom-fields'),
+                    'description'   => __('Example Description', 'wp-custom-fields'),
+                    'type'          => 'input',
+                    'sanitize'      => 'enabled'
+                )                   
+            )
+        ),
+    )
+) );
+
+The following example adds a metabox at the term editing screen:
+$fields->add( 'meta', array(
+    'id'        => 'wp_custom_fields_meta_3',
+    'title'     => __('Metabox 3', 'wp-custom-fields'),
+    'type'      => 'term',
+    'taxonomy'  => 'category',
+    'sections'  => array(
+        array(
+            'id'        => 'section_3',
+            'title'     => __('Section Three', 'wp-custom-fields'),
+            'icon'      => 'camera_enhance',
+            'fields'    => array(
+                array (
+                    'id'            => 'text_field_value_5',
+                    'title'         => __('Example Title', 'wp-custom-fields'),
+                    'description'   => __('Example Description', 'wp-custom-fields'),
+                    'type'          => 'input',
+                    'sanitize'      => 'enabled'
+                )                   
+            )
+        ),
+    )
+) );
