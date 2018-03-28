@@ -1,6 +1,7 @@
 Customizer Settings are added in a similar manner as Metaboxes and Options Pages, but there are some differences.
 
-## Group Setting Values
+&nbsp;
+## Group Setting Properties
 
 | key | type | description |
 | --- | ---- | ----------- |
@@ -10,7 +11,8 @@ Customizer Settings are added in a similar manner as Metaboxes and Options Pages
 | option | string | Defines where data is saved. By default, this is saved in the options table as a theme mod. Accepts ``'option'`` or ``'theme_mod'``. Defaults to ``'theme_mod'``. |
 | panel | boolean | Whether to group the sections under the main panel or add them to the customizer directly. If panel is not set, or set to false, the sections will be added to the existing customizer screen. |
 
-## Section Values
+&nbsp;
+## Section Properties
 These values represent the keys for each section that may be added.
 
 | key | type | description |
@@ -20,6 +22,7 @@ These values represent the keys for each section that may be added.
 | fields | array | The fields under this section |
 | active_callback | string | Reference to a function name which is used to check if this panel should be rendered, such as ``'is_page'``. |
 
+&nbsp;
 ## Adding Fields
 Customizer Fields have a different array structure as fields for Metaboxes or Options Pages and do not support all type of fields.
 
@@ -33,7 +36,7 @@ These properties are common for each field.
 | description | string | An optional description for this field. |
 | type | array | The type of field. Supports built in values such as ``'text'``, ``'hidden'``, ``'number'``, ``'range'``, ``'url'``, ``'tel'``, ``'email'``, ``'search'``, ``'time'``, ``'date'``, ``'datetime'``, ``'week'`` or ``'checkbox'``, ``'textarea'``, ``'radio'``, ``'select'``, ``'dropdown-pages'``. Also support custom types from WP Custom fields such as ``'colorpicker'``, ``'cropped-image'``, ``'image'``, ``'media'``, ``'upload'``, ``'textarea'``, ``'dimension'``, ``'typography'``, ``'custom'`` or ``''heading':
 '``. |
-| selector | string or array | The css selector to style with this field. See the section on custom styling. |
+| selector | string or array | The css selector to style with this field, such as ``'.site-header'``. See the [section on custom styling](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings#custom-styling--refreshing-with-postmessage). |
 | transport | string | Determines if updating this field refreshes the whole view, or that values are transferred using custom JS. Accepts ``'refresh`` or ``'postMessage`` (for custom refreshing). |
 | partial | array | Properties for a partial object. A partial allows you to render a component of the customizer front-end and edit this accordingly. See the [codex](https://developer.wordpress.org/reference/classes/wp_customize_selective_refresh/add_partial/) for more information on accepted properties. |
 | sanitize | string | Accepts a function name which is used to sanitize input. |
@@ -54,9 +57,13 @@ These properties only apply to some fields.
 We invite you to play around with the different field types to see what their effect is.
 
 ### Custom Styling & Refreshing with postMessage
-WP Custom Fields has some built-in functions to refresh the customizer partially. It allows to dynamically add content or styling without a full refresh of the customizer preview window. For now, this is supported for textual content and color picker fields.
+WP Custom Fields allows to transfer the values of field to custom styling. 
 
-The following example of a field array changes the background colour of the element with the class 'header'
+It also has some built-in functions to refresh the customizer partially. It allows to dynamically add content or styling without a full refresh of the customizer preview window. 
+
+For now, this is supported for textual content and color picker fields. This is done by setting the ``'postMessage'`` property of a field to ``'postMessage'``.
+
+The following example of a field array changes the background colour of the element with the class 'header' while using the customizer.
 ```php
 array(
     'default'       => '',
@@ -81,12 +88,161 @@ The following example of a field array inserts the content in the element with t
 ),
 ```
 
-The selector property accepts the following properties:
+If selector is not a string, it accepts the following properties:
 
 | key | type | description |
 | --- | ---- | ----------- |
-| selector
+| selector | string | The selector, such as ``'.site-header'``. | 
+| property | string | A custom property to style, such as  ``'background-color'``. | 
+| html | boolean | Whether to output the values of a given field as html to the given selector. | 
+| attr | string | The name of a custrom attribute of to which you want to add the customizer field value. This allows to change attributes such as 'href' using partial refresh with 'postMessage' | 
 
 If the selector key is a string
 
 ## Examples
+The following examples show how to actually add customizer sections and panels.
+
+### Sections under a Custom Panel
+This example puts one section under a custom panel named 'Custom Customizer'.
+
+```php
+$fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance();
+
+$fields->add( 'customizer', array(
+    'id'            => 'wp_custom_fields_customizer_panel',
+    'title'         => __('Custom Customizer', 'wp-custom-fields'),
+    'description'   => __('Customizer Panel', 'wp-custom-fields'),
+    'panel'         => true,
+    'sections'      => array(
+        array(
+            'id'            => 'first_section_custom',
+            'title'         => __('Section One', 'wp-custom-fields'),
+            'fields'    => array(                   
+                array(
+                    'default'       => '',
+                    'selector'      => array( 'selector' => '.site-header', 'property' => 'background-color' ),
+                    'id'            => 'new_field_value15',
+                    'title'         => __('Example Color', 'wp-custom-fields'),
+                    'description'   => __('Add an example color', 'wp-custom-fields'),
+                    'transport'     => 'postMessage',
+                    'type'          => 'colorpicker',
+                ),
+                array(
+                    'choices'       => array('one' => 'ONE', 'two' => 'TWO'),
+                    'default'       => '',
+                    'id'            => 'new_field_value18',
+                    'title'         => __('Example Select', 'wp-custom-fields'),
+                    'type'          => 'select',
+                ),    
+                array(
+                    'default'       => '',
+                    'selector'      => '.site-header',
+                    'id'            => 'new_field_value20',
+                    'title'         => __('Example Upload', 'wp-custom-fields'),
+                    'type'          => 'image'
+                ),              
+                array(
+                    'default'       => '',
+                    'selector'      => 'h2.entry-title',
+                    'id'            => 'new_field_value22',
+                    'title'         => __('Example Typography', 'wp-custom-fields'),
+                    'description'   => __('Example Typography Description', 'wp-custom-fields'),
+                    'type'          => 'typography'
+                ),
+                array(
+                    'default'       => '',
+                    'selector'      => 'h1',
+                    'id'            => 'new_field_value23',
+                    'title'         => __('Example Typography', 'wp-custom-fields'),
+                    'description'   => __('Example Typography Description', 'wp-custom-fields'),
+                    'type'          => 'typography'
+                ),                
+                array(
+                    'default'       => '',
+                    'id'            => 'new_field_value24',
+                    'title'         => __('Example Textarea', 'wp-custom-fields'),
+                    'type'          => 'textarea'
+                ),
+                array(
+                    'default'       => '',
+                    'id'            => 'new_field_value28',
+                    'title'         => __('Example Heading', 'wp-custom-fields'),
+                    'description'   => __('Example Description', 'wp-custom-fields'),
+                    'type'          => 'heading'
+                ),                
+                array(
+                    'default'       => '',
+                    'id'            => 'new_field_value26',
+                    'title'         => __('Example Dimension', 'wp-custom-fields'),
+                    'type'          => 'dimension'
+                ), 
+                array(
+                    'default'       => '',
+                    'id'            => 'new_field_value27',
+                    'title'         => __('Example Checkbox', 'wp-custom-fields'),
+                    'type'          => 'checkbox',
+                    'input_attrs'   => ['class' => 'switcher']
+                )                                                                  
+            )              
+        )
+    )
+) );
+```
+
+### Adding Fields under an Existing Section
+This example adds fields to an existing section, namely the background section which is added by WordPress by default. It also shows how you can add fields that alter the content within the customizer dynamically.
+
+```php
+$fields->add( 'customizer', array(
+    'id'            => 'wp_custom_fields_customizer_2',
+    'title'         => __('Customizer 2', 'wp-custom-fields'),
+    'description'   => __('Customizer Panel 2', 'wp-custom-fields'),
+    'sections'      => array(
+        array(
+            'id'            => 'background_image',
+            'title'         => __('Section Two', 'wp-custom-fields'),
+            'fields'    => array(                   
+                array(
+                    'default'       => '',
+                    'selector'      => array( 'selector' => '.site-header', 'property' => 'background-color' ),
+                    'id'            => 'new_field_value26',
+                    'title'         => __('Example Color', 'wp-custom-fields'),
+                    'description'   => __('Add an example color', 'wp-custom-fields'),
+                    'transport'     => 'postMessage',
+                    'type'          => 'colorpicker'
+                ),
+                array(
+                    'choices'       => array('one' => 'ONE', 'two' => 'TWO'),
+                    'default'       => '',
+                    'id'            => 'new_field_value28',
+                    'title'         => __('Example Select', 'wp-custom-fields'),
+                    'type'          => 'select'
+                ),
+                array(
+                    'selector'      => array( 'selector' => '.copyright', 'html' => true ),
+                    'default'       => '',
+                    'id'            => 'new_field_value34',
+                    'title'         => __('Example HTML Input', 'wp-custom-fields'),
+                    'type'          => 'text',
+                    'transport'     => 'postMessage'
+                ),                     
+                array(
+                    'default'       => '',
+                    'selector'      => '.site-header',
+                    'id'            => 'new_field_value30',
+                    'title'         => __('Example Image', 'wp-custom-fields'),
+                    'type'          => 'image'
+                ),
+                array(
+                    'default'       => '',
+                    'selector'      => 'h2.entry-title',
+                    'id'            => 'new_field_value32',
+                    'title'         => __('Example Typography', 'wp-custom-fields'),
+                    'description'   => __('Example Typography Description', 'wp-custom-fields'),
+                    'type'          => 'typography'
+                )                
+            )              
+        )
+    )
+) );
+```
