@@ -124,7 +124,36 @@ $fields->add( 'options', array(
                         'thing_one' => array( 'label' => __('Label One', 'wp-custom-fields') ),
                         'thing_two' => array( 'label' => __('Label Two', 'wp-custom-fields') )
                     )                    
-                ),                
+                ),  
+                array (
+                    'description'   => __('Example Title', 'wp-custom-fields'),
+                    'id'            => 'field_repeatable',
+                    'title'         => __('Example Description', 'wp-custom-fields'),
+                    'type'          => 'repeatable',
+                    'fields'        => array(
+                        array(
+                            'id'            => 'url',
+                            'title'         => __('Url to Social Network', 'wp-custom-fields'),
+                            'type'          => 'input',    
+                            'subtype'       => 'url' 
+                        ),
+                        array(
+                            'id'            => 'network',
+                            'title'         => __('Type of Social Network', 'wp-custom-fields'),
+                            'type'          => 'select',    
+                            'options'       => array(
+                                'email'         => __('Email', 'wp-custom-fields'), 
+                                'facebook'      => __('Facebook', 'wp-custom-fields'), 
+                                'instagram'     => __('Instagram', 'wp-custom-fields'), 
+                                'twitter'       => __('Twitter', 'wp-custom-fields'), 
+                                'linkedin'      => __('LinkedIn', 'wp-custom-fields'), 
+                                'google-plus'   => __('Google Plus', 'wp-custom-fields'), 
+                                'pinterest'     => __('Pinterest', 'wp-custom-fields'), 
+                                'reddit'        => __('Reddit', 'wp-custom-fields')   
+                            )
+                        )    
+                    )
+                )               
                 array(
                     'id'            => 'field15',
                     'title'         => __('Example Title', 'wp-custom-fields'),
