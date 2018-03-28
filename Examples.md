@@ -1,4 +1,4 @@
-Use these examples as a reference to set-up fields. It's always good to look to existing code to see how a thing should be set up.
+Use these examples as a reference to set-up fields. It's always good to look to existing code to see how a thing should be set up. These examples clarify how the array of field should be structured.
 
 &nbsp;
 ## Options Page
