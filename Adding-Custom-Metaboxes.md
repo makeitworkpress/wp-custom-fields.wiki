@@ -290,7 +290,7 @@ $fields->add( 'meta', array(
 ```
 
 ### Adding to a Term Editing Page
-The following example adds a metabox at the term editing screen:
+The following example adds a metabox at the term editing screen, in this case for the taxonomy category:
 
 ```php
 $fields->add( 'meta', array(
