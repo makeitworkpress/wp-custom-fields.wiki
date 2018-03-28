@@ -44,16 +44,16 @@ It is possible to edit existing groups, sections or fields using the edit method
 
 ```php
 $fields->edit( 
-    string $type, 
-    array $values, 
-    string $id = '', 
-    string $section = '', 
-    string $field = '', 
-    string $key = '' 
+    string $type, // The options type
+    array $values, // The values for replacement 
+    string $id = '', // The id for the settings group  that could be edited
+    string $section = '', // The id for the section that could be edited
+    string $field = '',  // The id for the field that could be edited
+    string $key = '' // The key of the field that could be edited
 );
 ```
 
-The string type reflects the type of frame that needs to be edited. The values are the values that are going to replace the existing values. For example, if you want to edit the title of the field with an id of 'field_one' in the section with an id  of 'section_one' and a settings group with the id of 'settings', it will look like the following:
+For example, if you want to edit the title of the field with an id of 'field_one' in the section with an id  of 'section_one' and a settings group with the id of 'settings', it will look like the following:
 
 ```php
 $fields->edit( 
