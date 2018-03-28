@@ -6,6 +6,7 @@ $fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance();
 $fields->add( 'options', $values );
 ``` 
 
+&nbsp;
 ## Group Setting Values
 On the highest level, an options field may have the following keys. 
 
@@ -22,6 +23,8 @@ On the highest level, an options field may have the following keys.
 | class | string | An optional class for this page. Also supports ``'tabs-left'`` to display tabs to the left. |
 | sections | array | The sections, which each have a group of fields |
 
+
+&nbsp;
 ## Example
 The following is an example of an options page with every possible field. 
 
