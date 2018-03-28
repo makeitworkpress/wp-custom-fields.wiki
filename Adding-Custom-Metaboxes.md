@@ -51,7 +51,9 @@ $meta = get_post_meta( $user_id, 'metabox_id', true );
 ```
 
 &nbsp;
-## Example
+## Examples
+
+### Adding to a Post or Page
 The following code adds a custom metabox to pages and posts.
 
 ```php
@@ -260,7 +262,10 @@ $fields->add( 'meta', array(
 ) );
 ```
 
+### Adding to a User Profile
 The following example adds a metabox to the user profiles:
+
+```php
 $fields->add( 'meta', array(
     'id'        => 'wp_custom_fields_meta_2',
     'title'     => __('Metabox 2', 'wp-custom-fields'),
@@ -282,8 +287,12 @@ $fields->add( 'meta', array(
         ),
     )
 ) );
+```
 
+### Adding to a Term Editing Page
 The following example adds a metabox at the term editing screen:
+
+```php
 $fields->add( 'meta', array(
     'id'        => 'wp_custom_fields_meta_3',
     'title'     => __('Metabox 3', 'wp-custom-fields'),
@@ -306,3 +315,4 @@ $fields->add( 'meta', array(
         ),
     )
 ) );
+```
