@@ -7,8 +7,8 @@ $fields->add( 'options', $values );
 ``` 
 
 &nbsp;
-## Group Setting Values
-On the highest level, an options field may have the following keys. 
+## Group Setting Properties
+On the highest level, an options group may have the following keys. 
 
 | key | type | description |
 | --- | ---- | ----------- |
