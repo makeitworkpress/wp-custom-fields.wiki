@@ -1,4 +1,6 @@
-Customizer Settings are added in a similar manner as Metaboxes and Options Pages, but there are some differences.
+Customizer Settings are added in a similar manner as Metaboxes and Options Pages, but there are some differences. These are described here. 
+
+The power of WP Custom Fields and the Customizer is that it adds custom fields such as Typography, Heading and Dimension, extending Customizer Fields.
 
 &nbsp;
 ## Group Setting Properties
