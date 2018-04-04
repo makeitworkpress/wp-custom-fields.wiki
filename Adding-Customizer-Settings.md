@@ -97,7 +97,7 @@ If selector is not a string, it accepts the following properties:
 | html | boolean | Whether to output the values of a given field as html to the given selector. | 
 | attr | string | The name of a custrom attribute of to which you want to add the customizer field value. This allows to change attributes such as 'href' using partial refresh with 'postMessage' | 
 
-If the selector key is a string
+If the selector key is a string, such as ``'.site-header'``, it will use the default output of the field to match it with the styles for the given selector. For example, if you have a colorpicker field with a selector value of ``'.site-header'``, it will result in the following styling rule: ``'.site-header { color: $fieldValue; }'``. 
 
 &nbsp;
 ## Examples
