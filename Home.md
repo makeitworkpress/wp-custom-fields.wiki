@@ -3,11 +3,11 @@ Welcome to the wp-custom-fields wiki! We are glad that you are considering to us
 The wp custom fields framework is an options framework for WordPress aimed at speeding-up plug-in and theme development.
 
 WP Custom Fields allows you to:
-* Add **custom options pages** in the admin dashboard
-* Add **custom meta boxes** to posts, taxonomies and users
-* Add (custom) **customizer fields** and panels
+* Add **[custom options pages](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Options-Pages)** in the admin dashboard
+* Add **[custom meta boxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes)** to posts, taxonomies and users
+* Add (custom) **[customizer fields](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings)** and panels
 
-Options are divided into sections, which are tabbed by default.
+Options are divided into sections, which are tabbed by default. Please view the respective pages for adding custom fields to understand how it should be done.
 
 WP Custom Fields also allows to output data from some of its fields to CSS styling on the front-end.
 
