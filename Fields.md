@@ -175,6 +175,25 @@ These are the unique properties of a color field:
 The output is a string containing the ``rgb`` or ``rgba`` value for the selected color.
 
 &nbsp;
+## Datepicker
+Renders a datepicker field using [Flatpicker](https://github.com/flatpickr/flatpickr).
+
+### Unique Properties
+These are the unique properties of a datepicker field:
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| alt-format | string | Determines how a date is displayed, using common date-formats. Defaults to ``'F j, Y'``. |
+| date-format | string | Determines how a date is stored, using common date-formats. Defaults to ``'U'``.  |
+| locale | string | Can be used to set a locale. The localization file need to be included, which may be retrieved from [Flatpicker](https://flatpickr.js.org/localization/ )  |
+| mode | string | Can be set to ``'single'``, ``'multiple'`` or ``'range'`` to allow different kinds of date selection.  |
+| no-calendar | boolean | If set to ``true``, the calendar is hidden. |
+| week-numbers | boolean | If set to ``true``, week numbers will show up in the calendar. |
+
+### Output of a Datepicker Field
+The output is a string in the format as defined under the date-format property.
+
+&nbsp;
 ## Dimensions
 Displays a number field with a unit select field along. By default, these units are common dimensions such as ``px``, ``em`` and so forth. 
 
@@ -188,7 +207,7 @@ These are the unique properties of a dimensions field:
 | units | array | Set this to a custom array of units to overwrite the default units. | 
 
 ### Output of a Dimensions Field
-The data from a border field is stored in the following keys:
+The data from a dimensions field is stored in the following keys:
 
 | Key | Description |
 | --- | ----------- |
