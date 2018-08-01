@@ -12,6 +12,7 @@
   * [Checkbox](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#checkbox)
   * [Code](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#code)
   * [Colorpicker](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#colorpicker)
+  * [Datepicker](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#datepicker)
   * [Dimensions](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#dimensions)
   * [Divider](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#divider)
   * [Editor](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#editor)
