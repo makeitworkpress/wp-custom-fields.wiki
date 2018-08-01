@@ -17,6 +17,7 @@ If you are altering filters, make sure you always return the first parameter :).
 | ---- | ----------------- | ----------- |
 | ``'wp_custom_fields_sanitized_value'`` | ``$return_value`` The sanitized value, ``$field_value`` The original value, ``$field`` The field properties | Filters a value after it has been sanitized (during saving values) |
 | ``'wp_custom_fields_css_properties'`` | ``$properties`` The custom css properties, ``$field`` The field properties | The custom css properties for a field that has a selector |
+| ``'wp_custom_fields_datepicker_field_js'`` | ``$boolean`` Defaults to true. | If the Flatpicker JS should be loaded |
 | ``'wp_custom_fields_location_field_js'`` | ``$boolean`` Defaults to true. | If the Google Maps JS should be loaded |
 | ``'wp_custom_fields_select_field_js'`` | ``$boolean`` Defaults to true. | If the Select JS should be loaded | styling.php | 
 | ``'wp_custom_fields_field_class'`` | ``$class``, The class, ``$field`` The field properties. | The class that is used to display a field. |  
