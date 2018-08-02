@@ -281,6 +281,7 @@ These are the unique properties of an input field.
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
+| class | string | A class for the input field. Defaults to ``'regular-text'`` and ``'small-text'`` for number fields. |
 | max | int | The maximum value of the input field. Used for ``number`` and ``range`` input types. |
 | min | int | The minimum value of the input field. Used for ``number`` and ``range`` input types. |
 | step | int | The steps in which a value can be increased, for example ``1`` or ``0.1``. Used for ``number`` and ``range`` input types. |
