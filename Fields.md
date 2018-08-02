@@ -7,7 +7,7 @@ If you want to see how this looks like in actual code, head to the examples on t
 Customizer fields have a slightly different approach. You can find their configuration under [Adding Customizer Settings](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings).
 
 &nbsp;
-## Sections Properties
+## Section Properties
 Fields are placed in sections, which may reflect a tab or a panel in the Customizer. A section has the following properties:
 
 | Property | Type | Description |
