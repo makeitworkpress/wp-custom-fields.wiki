@@ -19,7 +19,7 @@ On the highest level, a metabox may have the following keys.
 | priority | string | The [priority](https://developer.wordpress.org/reference/functions/add_meta_box/) of the metabox. Supports ``'high'``, ``'low'`` or ``'default'``. Required if type is ``'post'``. |
 | type | string | The type of meta box to add. Accepts ``'post'``, ``'term'`` or ``'user'``. Defaults to ``'post'``. |
 | taxonomy | string | The taxonomy to add the metabox to. Required if type is ``'term'``. |
-| single | boolean | If this value is set to true, saves the values by each field id instead of the id of the metabox. Thus, the value of each field are saved under their own metakey. |
+| single | boolean | If this value is set to ``true``, saves the values by each field id instead of the id of the metabox. Thus, the value of each field are saved under their own metakey. |
 | class | string | An optional class for this page. Also supports ``'tabs-left'`` to display tabs to the left. |
 | sections | array | The sections, which each have a group of fields. |
 
@@ -32,6 +32,7 @@ If type is set to ``'post'``, data can be retrieved in the following way, where 
 ```php
 $meta = get_post_meta( $post_id, 'metabox_id', true );
 ```
+In this case, ``$meta`` then contains an array with all field ids as keys, and obviously their stored values.
 
 If the single value is set to true, the value of each field is stored under a seperate key. This also counts for terms and users.
 ```php
