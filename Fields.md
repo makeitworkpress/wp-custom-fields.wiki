@@ -32,7 +32,7 @@ The following properties are common for each field.
 | name | string | Optional name for this field. By default, the ``name`` is similar to the ``id``. |
 | placeholder | string | Optional placeholder for this field. Supported by many field types such as input, select and textarea. |
 | title | string | The title of this field |
-| type | string | **required** The field type. Supports ``'background'``, ``'border'``, ``'boxshadow'``, ``'button'``, ``'checkbox'``, ``'code'``,, ``'colorpicker'``, ``'dimensions'``, ``'divider'``, ``'editor'``, ``'export'``, ``'gallery'``, ``'heading'``, ``'icons'``, ``'input'``, ``'location'``, ``'media'``, ``'radio'``, ``'repeatable'``,, ``'select'``, ``'slider'``, ``'textarea'``, ``'typography'``  |
+| type | string | **required** The field type. Supports ``'background'``, ``'border'``, ``'boxshadow'``, ``'button'``, ``'checkbox'``, ``'code'``,, ``'colorpicker'``, ``'dimensions'``, ``'divider'``, ``'editor'``, ``'export'``, ``'gallery'``, ``'heading'``, ``'icons'``, ``'input'``, ``'location'``, ``'media'``, ``'radio'``, ``'repeatable'``, ``'select'``, ``'slider'``, ``'textarea'``, ``'typography'``  |
 
 &nbsp;
 ## CSS Field Properties
@@ -133,7 +133,7 @@ These are the unique properties of a checkbox field:
 | Key | Type | Description |
 | --- | ---- | ----------- |
 | options | array | The checkboxes that need to be displayed. See below for the accepted format. |
-| style | string | The optional style for a checkbox. Accepts ``'buttonset'`` to display the checkboxes as a set of buttons (particularly useful if you only use icons), ``'switcher'`` or ``'switcher switcher-disable'` to display the checkboxes as a switcher field |
+| style | string | The optional style for a checkbox. Accepts ``'buttonset'`` to display the checkboxes as a set of buttons (particularly useful if you only use icons), ``'switcher'`` or ``'switcher switcher-disable'`` to display the checkboxes as a switcher field |
 
 Checkbox options need to be put in the following format. Either label or icon or optional, but one of them should be present.
 ```php
@@ -381,7 +381,8 @@ These are the unique properties of a select field:
 | --- | ---- | ----------- |
 | multiple | boolean | Whether to allow the selection of multiple options or not. |
 | options | array | The array of options formatted as ``[option_value => __(Option Label)]`` |
-| source | string | Loads an array of post as options if set to the name of a post type, such as ``post``.  |
+| object| string | Allows to fill the select field with data from users, posts or taxonomies. Accepts ``'posts'``, ``'terms'`` or ``'users'`` .  |
+| source | string | Defines which post type or taxonomy options should be load from, such as ``'post'``, ``'page'`` or ``'category'``. Is not required if the object property is set to ``'users'``.  |
 
 ### Output of a Select Field
 The data for this field is saved as a string, or as an array of option values if multiple is set to true.
