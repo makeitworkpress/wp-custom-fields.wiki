@@ -372,7 +372,7 @@ The data of a repeatable field is stored as an array, where each key represents 
 
 &nbsp;
 ## Select
-The select field shows a dropdown select field. A select field may also load a host of custom posts.
+The select field shows a dropdown select field. A select field may also load a host of (custom) posts, terms or users.
 
 ### Unique Properties
 These are the unique properties of a select field:
@@ -382,7 +382,7 @@ These are the unique properties of a select field:
 | multiple | boolean | Whether to allow the selection of multiple options or not. |
 | options | array | The array of options formatted as ``[option_value => __(Option Label)]`` |
 | object| string | Allows to fill the select field with data from users, posts or taxonomies. Accepts ``'posts'``, ``'terms'`` or ``'users'`` .  |
-| source | string | Defines which post type or taxonomy options should be load from, such as ``'post'``, ``'page'`` or ``'category'``. Is not required if the object property is set to ``'users'``.  |
+| source | string | Defines from which post type or taxonomy options should be load, such as ``'post'``, ``'page'`` or ``'category'``. Is not required if the object property is set to ``'users'``.  |
 
 ### Output of a Select Field
 The data for this field is saved as a string, or as an array of option values if multiple is set to true.
