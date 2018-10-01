@@ -116,7 +116,7 @@ These are the unique properties of a button field:
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
-| action | string | The name of the ajax action to perform, which was be added through ``wp_ajax_(action)`` or ``wp_ajax_nopriv_(action)``. |
+| action | string | The name of the ajax action to perform, which was added through ``wp_ajax_(action)`` or ``wp_ajax_nopriv_(action)``. |
 | data | array | The optional data passed to the ajax action. This data is json encoded as a data-attribute.
 | label | string | The label for the button |
 | message | boolean | Whether to display a message or not. If set to true, it takes the data output from an ajax action. For example, it takes the message that an ajax action returns through ``wp_send_json_success()``. |
