@@ -109,15 +109,17 @@ The data from a boxshadow field is stored in the following keys:
 
 &nbsp;
 ## Button
-The button element allows to add a button to which you can bind a custom ajax action. This action is performed upon clicking the button.
+The button element allows adding a button to which you can bind a custom ajax action. This action is performed upon clicking the button.
 
 ### Unique Properties
 These are the unique properties of a button field:
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
+| action | string | The name of the ajax action to perform, which was be added through ``wp_ajax_(action)`` or ``wp_ajax_nopriv_(action)``. |
+| data | array | The optional data passed to the ajax action. This data is json encoded as a data-attribute.
 | label | string | The label for the button |
-| message | boolean | Whether to display a message or not. If set to true, it takes the data output from a ajax action. For exampele, it takes the message that an ajax action returns through ''wp_send_json_success()''. |
+| message | boolean | Whether to display a message or not. If set to true, it takes the data output from an ajax action. For example, it takes the message that an ajax action returns through ``wp_send_json_success()``. |
 | style | string | Any additional button class supported by WordPress, such as ``button-primary`` |
 
 ### Output of a Button Field
