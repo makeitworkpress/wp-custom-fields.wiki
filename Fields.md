@@ -228,7 +228,7 @@ Displays a divider, which is a field width border. This field does not have uniq
 Displays a TinyMCE editor. 
 
 ### Unique Properties
-This field does not have any unique properties.
+| settings | array | Custom editor settings as described under settings in the [WordPress Codex](https://codex.wordpress.org/Function_Reference/wp_editor). |
 
 ### Output of an Editor Field
 The output of an editor field is a string of the data stored within the editor field.
