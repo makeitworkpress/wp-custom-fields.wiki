@@ -135,6 +135,7 @@ These are the unique properties of a checkbox field:
 | Key | Type | Description |
 | --- | ---- | ----------- |
 | options | array | The checkboxes that need to be displayed. See below for the accepted format. |
+| single | boolean | By setting this to ``true``, the value is stored as a single boolean using the field id instead of an array. Defaults to ``false``. This only works if one option is defined, so it is particularly useful if you only have one checkbox. |
 | style | string | The optional style for a checkbox. Accepts ``'buttonset'`` to display the checkboxes as a set of buttons (particularly useful if you only use icons), ``'switcher'`` or ``'switcher switcher-disable'`` to display the checkboxes as a switcher field |
 
 Checkbox options need to be put in the following format. Either label or icon or optional, but one of them should be present.
@@ -145,11 +146,11 @@ Checkbox options need to be put in the following format. Either label or icon or
 ```
 
 ### Output of a Checkbox Field
-The data from checkbox is stored as an array, where each key reflects the key as registered under the ``options`` property. If a checkbox is checked, such a key has a value of ``true``, otherwise it is ``false``. 
+The data from checkbox is stored as an array, where each key reflects the key as registered under the ``options`` property. If a checkbox is checked, such a key has a value of ``true``, otherwise it is ``false``. If the ``single`` property is set to ``true``, the data is stored as a boolean.
 
 &nbsp;
 ## Code
-Displays a code input field, using CodeMirror the format the syntax.
+Displays a code input field, using CodeMirror to format the syntax.
 
 ### Unique Properties
 These are the unique properties for a code field:
