@@ -228,6 +228,8 @@ Displays a divider, which is a field width border. This field does not have uniq
 Displays a TinyMCE editor. 
 
 ### Unique Properties
+| Key | Type | Description |
+| --- | ---- | ----------- |
 | settings | array | Custom editor settings as described under settings in the [WordPress Codex](https://codex.wordpress.org/Function_Reference/wp_editor). |
 
 ### Output of an Editor Field
