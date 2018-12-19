@@ -1,6 +1,6 @@
 The framework utilizes some actions and filter hooks to which custom code may be added.
 
-## Actions
+## Action Hooks
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
@@ -8,7 +8,7 @@ The framework utilizes some actions and filter hooks to which custom code may be
 | ``'wcf_after_field'`` | ``$field`` The field properties | Hooks just after a field is rendered |
 
 &nbsp;
-## Filters
+## Filter Hooks
 The filters allow to add custom icons, fonts, modify outputs of fields and saved values and prevent the enqueueing of scripts. 
 
 If you are altering filters, make sure you always return the first parameter :).
