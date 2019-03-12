@@ -13,7 +13,7 @@ WP Custom Fields also allows to output data from some of its fields to CSS styli
 
 &nbsp;
 ## Installation
-Include the src code within your theme or plugin. Load the required files using an autoloader, either manually or through composer. We also have a [sample autoloader available at GitHub](https://github.com/makeitworkpress/wp-autoload). 
+Include the src code within your theme or plugin. Load the required files using an autoloader, either manually or through composer. We also have a [sample autoloader available at GitHub](https://github.com/makeitworkpress/wp-autoload). You can also read more about autoloading in [the readme of wp-autoload](https://github.com/makeitworkpress/wp-autoload). 
 
 If you are not using an autoloader, you have to manually require all .php files within the src/ and src/fields/ folder.
 
