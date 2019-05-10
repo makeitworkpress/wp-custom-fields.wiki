@@ -434,7 +434,7 @@ The data for this field stored is stored as a text string.
 
 &nbsp;
 ## Typography
-Displays a field with typograph settings, such as color, font, font-size, line-height, font-style, test-align, text-transform and font-weight. If this field also influences styling (meaning the selector property has been set), it will show a field to load all font styles on the front-end.
+Displays a field with typographic settings, such as color, font, font-size, line-height, font-style, test-align, text-transform and font-weight. If this field also influences styling (meaning the selector property has been set), it will show a field to load all font styles on the front-end.
 
 ### Unique Properties
 These are the unique properties of a typography field:
