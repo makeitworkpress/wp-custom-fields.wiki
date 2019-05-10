@@ -51,7 +51,10 @@ The ``dimensions`` and ``colorpicker`` field also support custom css properties.
 The background fields displays an upload field for a custom background image, a colorpicker and some select fields to choose the repeat, attachment, size and position of your background field.
 
 ### Unique Properties
-The background field does not have any unique properties.
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| labels | array | Custom labels for our WP Media Modal. Should be in the following format: ``['add' => __('Label for the addition button'), 'button' => __('Label for the Media Modal insert button'), 'title' => __('Title on top of the Media Modal')]`` |
 
 ### Output of a Background Field
 The background field stores its data in the following keys:
@@ -83,6 +86,7 @@ The data from a border field is stored in the following keys:
 | Key | Description |
 | --- | ----------- |
 | color | The color of the border |
+| labels | array | Custom labels above our border style and width. Should be in the following format: ``['style' => __('Label above border style. Defaults to Border Style.'), 'width' => __('Label above border width. Defaults to Border Width.')]`` |
 | style | The style of the border, such as ``'dotted'`` |
 | width | The width of the border, defined as ``['amount' => '', 'unit' => '']`` |
 
@@ -93,7 +97,10 @@ If the borders property is set to all, the above data is stored under ``top``, `
 Displays a selection of fields for saving boxshadow settings.
 
 ### Unique Properties
-The boxshadow field does not have any unique properties.
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| labels | array | Custom labels for our boxshadow field. Should be in the following format: ``['color' => __('Label above boxshadow color. Defaults to Boxshadow Color.'), 'dimensions' => __('Label above boxshadow dimensions. Defaults to Boxshadow X-Offset, Y-Offset, Blur and Spread.'), 'placeholder' => __('Label within boxshadow type dropdown. Defaults to Select Type.'), 'type' => __('Label above boxshadow type. Defaults to Boxshadow Type.')]`` |
 
 ### Output of a Boxshadow Field
 The data from a boxshadow field is stored in the following keys:
@@ -188,6 +195,7 @@ These are the unique properties of a datepicker field:
 | --- | ---- | ----------- |
 | alt-format | string | Determines how a date is displayed, using common date-formats. Defaults to ``'F j, Y'``. |
 | date-format | string | Determines how a date is stored, using common date-formats. Defaults to ``'U'``.  |
+| labels | array | Custom labels for the clear and toggle buttons within the datepicker. Should be in the following format: ``['clear' => __('Label for the clear button. Defaults to Clear.'), 'toggle' => __('Label for toggle button. Defaults to Toggle.')]`` |
 | locale | string | Can be used to set a locale. The localization file need to be included, which may be retrieved from [Flatpicker](https://flatpickr.js.org/localization/ )  |
 | mode | string | Can be set to ``'single'``, ``'multiple'`` or ``'range'`` to allow different kinds of date selection.  |
 | no-calendar | boolean | If set to ``true``, the calendar is hidden. |
@@ -244,7 +252,8 @@ These are the unique properties of the export field.
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
-| option_id | string | To option key to which your data is stored. Most times, this is equal to the ID of your group of options. If your field is a metabox, it will automatically grab the meta data where the meta key matches the option_id. |
+| key | string | To option key to which your data is stored. Most times, this is equal to the ID of your group of options. If your field is a metabox, it will automatically grab the meta data where the meta key matches the key. |
+| labels | array | Custom labels for the Export field buttons. Should be in the following format: ``['button' => __('Label for the import button. Defaults to Import'), 'label' => __('Label above export field.')]`` |
 
 ### Output of a Export Field
 The export field does not save any additional data, but pulls the data from your defined options ID.
@@ -325,11 +334,9 @@ These are the unique properties of a media field.
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
-| add | string | The text that is displayed to add new media. Defaults to ``__('Add', 'wp-custom-fields')``. |
-| button | string | The text on the button in the media model. Defaults to ``__('Insert', 'wp-custom-fields')``. |
+| labels | array | Custom labels for our WP Media Modal. Should be in the following format: ``['add' => __('Label for the addition button. Defaults to Add'), 'button' => __('Label for the Media Modal insert button. Defaults to Insert.'), 'title' => __('Title on top of the Media Modal. Defaults to Add Media.')]`` |
 | multiple | boolean | Whether to allow multiple uploads or only one |
 | subtype | string | The optional type of media that is allowed. By default, all types are supported. Also supports mime types such as ``video``, ``image``, ``audio``, ``application,`` or any of [the mime types supported by WordPress](https://gist.github.com/leichim/4d9e6bda3941b7c5782ded0313a2a4ec).  |
-| title | string | The title of the media modal. Defaults to ``__('Add Media', 'wp-custom-fields')``. |
 | url | boolean | Whether to display media urls or not |
 
 ### Output of a Media Field
@@ -372,6 +379,7 @@ These are the unique properties of a repeatable field:
 | remove | string | The label for removing a group. Defaults to ``__('Remove Group', 'wp-custom-fields')``. |
 | closed | boolean | If set to true, collapes a repeatable group by default. |
 | fields | array | The fields that are in the repeatable group. These are added in the same way as fields are added to sections. |
+| labels | array | Optional custom labels for the repeatable group. Should be in the following format: ``['add' => __('Addition button label.'), 'remove' => __('Remove button label.')]`` |
 
 ### Output of a Repeatable Field
 The data of a repeatable field is stored as an array, where each key represents the values of the fields of that particular group.
@@ -387,7 +395,7 @@ These are the unique properties of a select field:
 | --- | ---- | ----------- |
 | multiple | boolean | Whether to allow the selection of multiple options or not. |
 | options | array | The array of options formatted as ``[option_value => __(Option Label)]`` |
-| object| string | Allows to fill the select field with data from users, posts or taxonomies. Accepts ``'posts'``, ``'terms'`` or ``'users'`` .  |
+| object| string | Allows filling the select field with data from users, posts or taxonomies. Accepts ``'posts'``, ``'terms'`` or ``'users'`` .  |
 | source | string | Defines from which post type or taxonomy options should be load, such as ``'post'``, ``'page'`` or ``'category'``. Is not required if the object property is set to ``'users'``.  |
 
 ### Output of a Select Field
@@ -429,7 +437,11 @@ The data for this field stored is stored as a text string.
 Displays a field with typograph settings, such as color, font, font-size, line-height, font-style, test-align, text-transform and font-weight. If this field also influences styling (meaning the selector property has been set), it will show a field to load all font styles on the front-end.
 
 ### Unique Properties
-The Typography Field does not have any unique properties (yet).
+These are the unique properties of a typography field:
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| labels | array | Optional custom labels for the typography field. Should be in the following format: ``['normal' => __('The placeholder for loading normal fonts.'), 'italic' => __('The placeholder for loading italic fonts.'), 'select' => __('The placeholder for selecting a font'), 'weights' => __('The placeholder for font-weight.')]`` |
 
 ### Output of the Typography Field
 The data for the typography field is stored as an array with the following keys:
