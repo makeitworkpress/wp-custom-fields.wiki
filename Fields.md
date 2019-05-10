@@ -252,7 +252,8 @@ These are the unique properties of the export field.
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
-| key | string | To option key to which your data is stored. Most times, this is equal to the ID of your group of options. If your field is a metabox, it will automatically grab the meta data where the meta key matches the key. |
+| key | string | To option key to which your data is stored. Most times, this is equal to the ID of your group of options. If your field is a metabox, it will automatically grab the metadata where the meta key matches the key. |
+| context | string | To context determining the access to data (where a custom field is displayed on the backend). Should be either ``'post'``, ``'term'``, ``'user'`` or ``'options'``. |
 | labels | array | Custom labels for the Export field buttons. Should be in the following format: ``['button' => __('Label for the import button. Defaults to Import'), 'label' => __('Label above export field.')]`` |
 
 ### Output of a Export Field
