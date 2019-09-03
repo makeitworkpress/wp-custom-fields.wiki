@@ -70,7 +70,7 @@ It is also possible to replace complete sections or even setting groups by only 
 
 &nbsp;
 ## Public Properties
-The static properties for icons and fonts are public may be accessed and altered.
+The static properties for icons and fonts are public. These may be accessed.
 
 ```php
 $fonts = MakeitWorkPress\WP_Custom_Fields\Framework::$fonts;
