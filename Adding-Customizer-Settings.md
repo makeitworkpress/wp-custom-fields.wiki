@@ -63,7 +63,7 @@ WP Custom Fields allows to transfer the values of field to custom styling.
 
 It also has some built-in functions to refresh the customizer partially. It allows to dynamically add content or styling without a full refresh of the customizer preview window. 
 
-For now, this is supported for textual content and color picker fields. This is done by setting the ``'postMessage'`` property of a field to ``'postMessage'``.
+For now, this is supported for textual content and color picker fields. This is done by setting the ``'transfer'`` property of a field to ``'postMessage'``.
 
 The following example of a field array changes the background colour of the element with the class 'header' while using the customizer.
 ```php
