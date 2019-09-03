@@ -43,14 +43,14 @@ $meta = get_post_meta( $post_id, 'field_id', true );
 If type is set to ``'term'``, data can be retrieved in the following way, where ``$term_id`` is the id for the term.
 
 ```php
-$meta = get_post_meta( $term_id, 'metabox_id', true );
+$meta = get_term_meta( $term_id, 'metabox_id', true );
 ```
 
 ### For Users
 If type is set to ``'user'``, data can be retrieved in the following way, where ``$user_id`` is the id for the user.
 
 ```php
-$meta = get_post_meta( $user_id, 'metabox_id', true );
+$meta = get_user_meta( $user_id, 'metabox_id', true );
 ```
 
 &nbsp;
