@@ -34,10 +34,10 @@ These properties are common for each field.
 
 | key | type | description |
 | --- | ---- | ----------- |
-| title | string | The title for the field(required) |
+| title | string | The title for the field (required) |
 | id | string | The id of the field (required). |
 | description | string | An optional description for this field. |
-| type | string | The type of field. Supports built-in values such as ``'text'``, ``'hidden'``, ``'number'``, ``'range'``, ``'url'``, ``'tel'``, ``'email'``, ``'search'``, ``'time'``, ``'date'``, ``'datetime'``, ``'week'`` or ``'checkbox'``, ``'textarea'``, ``'radio'``, ``'select'``, ``'dropdown-pages'``. Also support custom types from WP Custom fields such as ``'colorpicker'``, ``'cropped-image'``, ``'image'``, ``'media'``, ``'upload'``, ``'textarea'``, ``'dimension'``, ``'typography'``, ``'custom'`` or ``'heading'``. |
+| type | string | The type of field. Supports built-in values such as ``'text'``, ``'hidden'``, ``'number'``, ``'range'``, ``'url'``, ``'tel'``, ``'email'``, ``'search'``, ``'time'``, ``'date'``, ``'datetime'``, ``'week'`` or ``'checkbox'``, ``'textarea'``, ``'radio'``, ``'select'``, ``'dropdown-pages'``. Also support custom types from WP Custom fields such as ``'colorpicker'``, ``'cropped-image'``, ``'image'``, ``'media'``, ``'upload'``, ``'textarea'``, ``'dimension'``, ``'typography'``, ``'custom'`` or ``'heading'`` (required). |
 | selector | string or array | The css selector to style with this field, such as ``'.site-header'``. See the [section on custom styling](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings#custom-styling--refreshing-with-postmessage). |
 | transport | string | Determines if updating this field refreshes the whole view, or that values are transferred using custom JS. Accepts ``'refresh`` or ``'postMessage`` (for custom refreshing). |
 | partial | array | Properties for a partial object. A partial allows you to render a component of the customizer front-end and edit this accordingly. See the [codex](https://developer.wordpress.org/reference/classes/wp_customize_selective_refresh/add_partial/) for more information on accepted properties. |
