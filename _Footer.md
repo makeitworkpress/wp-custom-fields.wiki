@@ -1,1 +1,1 @@
-WP Custom Fields has been developed by [Make it WorkPress](https://makeitworkpress.com/scripts/wp-custom-fields/)
+WP Custom Fields has been developed by [Make it WorkPress](https://makeitwork.press/scripts/wp-custom-fields/)
