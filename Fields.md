@@ -328,7 +328,7 @@ The data of a location field is stored as an array with the following keys:
 
 &nbsp;
 ## Media
-Displays a field where one or multiple pieces of media, such as images or video, can be uploaded. It opens up a WordPress Media Modal in which media can be uploaded.
+Displays a field where one or multiple pieces of media, such as images or video, can be uploaded. It opens up a WordPress Media Modal in which media can be uploaded. Media fields are sortable!
 
 ### Unique Properties
 These are the unique properties of a media field.
@@ -369,7 +369,7 @@ The data from radio button is stored as a string, where the string matches the s
 
 &nbsp;
 ## Repeatable
-Displays a group of fields which can be repeated.
+Displays a group of fields which can be repeated. These fields are also sortable.
 
 ### Unique Properties
 These are the unique properties of a repeatable field:
