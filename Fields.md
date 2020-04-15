@@ -28,7 +28,7 @@ The following properties are common for each field.
 | columns | string | The column width of this field. Accepts ``full``, ``three-fourth``, ``two-third``, ``half``, ``third``, ``fourth``. |
 | default| string or array | The default values for this field. |
 | description | string | The description for this field |
-| dependency | string | The dependencies for this field, use the format ``['source' => 'id_of_dependent_field', 'equation' => '=', 'value' => 'required value']``. This hides the field unless another field with the field id under source matches equation and value. Equation supports both ``'='`` as ``'!='``. Dependencies work with input, checkbox and select fields as a source, and also work in repeatable field groups (then they will target fields in the same group) |
+| dependency | string | The dependencies for this field, use the format ``['source' => 'id_of_dependent_field', 'equation' => '=', 'value' => 'required value']``. This hides the field unless the source field (defined with the field id from this field under source) matches equation and value. Equation supports both ``'='`` as ``'!='``. Dependencies work with input, checkbox and select field types as a source field, and also work in repeatable field groups (then they will target fields in the same group) |
 | id | string | **required** The id of this field |
 | name | string | Optional name for this field. By default, the ``name`` is similar to the ``id``. |
 | placeholder | string | Optional placeholder for this field. Supported by many field types such as input, select and textarea. |
