@@ -28,6 +28,7 @@ The following properties are common for each field.
 | columns | string | The column width of this field. Accepts ``full``, ``three-fourth``, ``two-third``, ``half``, ``third``, ``fourth``. |
 | default| string or array | The default values for this field. |
 | description | string | The description for this field |
+| dependency | string | The dependencies for this field, use the format ``['source' => 'id_of_dependent_field', 'equation' => '=', 'value' => 'required value']``. This hides the field unless another field with the field id under source matches equation and value. Equation supports both ``'='`` as ``'!='``. Dependencies work with input, checkbox and select fields as a source, and also work in repeatable field groups (then they will target fields in the same group) |
 | id | string | **required** The id of this field |
 | name | string | Optional name for this field. By default, the ``name`` is similar to the ``id``. |
 | placeholder | string | Optional placeholder for this field. Supported by many field types such as input, select and textarea. |
@@ -35,7 +36,7 @@ The following properties are common for each field.
 | type | string | **required** The field type. Supports ``'background'``, ``'border'``, ``'boxshadow'``, ``'button'``, ``'checkbox'``, ``'code'``,, ``'colorpicker'``, ``'dimensions'``, ``'divider'``, ``'editor'``, ``'export'``, ``'gallery'``, ``'heading'``, ``'icons'``, ``'input'``, ``'location'``, ``'media'``, ``'radio'``, ``'repeatable'``, ``'select'``, ``'slider'``, ``'textarea'``, ``'typography'``  |
 
 &nbsp;
-## CSS Field Properties
+## CSS Styling from Field Properties
 Some of the fields are also able to convert their data to css-styling on the front-end. Fields which support this feature are ``background``, ``boxshadow``, ``border``, ``colorpicker``, ``dimensions``, ``media`` and ``typography``.
 
 This can be achieved to the adding the following property to a field:
@@ -47,6 +48,8 @@ This can be achieved to the adding the following property to a field:
 The ``dimensions`` and ``colorpicker`` field also support custom css properties. The value of the field is then set to that given property. In that case, the selector property should be formatted as an array in the following manner: ``['selector' => '.css-selector', 'property' => 'background-color']``.
 
 &nbsp;
+#Fields
+
 ## Background
 The background fields displays an upload field for a custom background image, a colorpicker and some select fields to choose the repeat, attachment, size and position of your background field.
 
