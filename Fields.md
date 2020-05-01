@@ -285,6 +285,7 @@ These are the unique properties of the icons field.
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
+| exclude | array | Icon sets to exclude from displaying. By default, the sets ``'dashicons'``, ``'font-awesome'`` and ``'material'`` are included. For example, use ``['dashicons']`` to exclude dashicons |
 | multiple | boolean | Whether one can select just one or multiple icons. |
 
 ### Output of an Icons Field
