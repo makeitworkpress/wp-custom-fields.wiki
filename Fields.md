@@ -400,8 +400,9 @@ These are the unique properties of a select field:
 | --- | ---- | ----------- |
 | multiple | boolean | Whether to allow the selection of multiple options or not. |
 | options | array | The array of options formatted as ``[option_value => __(Option Label)]`` |
-| object| string | Allows filling the select field with data from users, posts or taxonomies. Accepts ``'posts'``, ``'terms'`` or ``'users'`` .  |
-| source | string | Defines from which post type or taxonomy options should be load, such as ``'post'``, ``'page'`` or ``'category'``. Is not required if the object property is set to ``'users'``.  |
+| object| string | Allows filling the select field with data from users, posts or taxonomies. Accepts ``'post'``, ``'term'`` or ``'user'`` .  |
+| source | string | Defines from which post type or taxonomy options should be load, such as ``'post'``, ``'page'`` or ``'category'``. Is not required if the object property is set to ``'user'``.  |
+| relational | boolean | Makes this field relational if used as a post, term or user metabox, meaning it will automatically update the selected target posts, terms or users with itself. Requires object and eventually source to be set and can only be used within custom post, user and term metaboxes. |
 
 ### Output of a Select Field
 The data for this field is saved as a string, or as an array of option values if multiple is set to true.
