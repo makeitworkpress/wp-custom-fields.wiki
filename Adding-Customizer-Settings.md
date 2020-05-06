@@ -50,7 +50,7 @@ These properties only apply to some fields.
 
 | key | type | description |
 | --- | ---- | ----------- |
-| choices | array | Array of options for a select or radio type of field, such as ``['option' => 'Label', 'option_2' => 'Label 2']``; |
+| choices | array | Array of options for a select or radio type of field, such as ``['option' => 'Label', 'option_2' => 'Label 2']``. |
 | input_attrs | array | Array of input attributes, such as ``'['min' => 0, 'max' => 10]'`` |
 | mime_type | string | The allowed mime_type for any ``'image'``, ``'media'`` or ``'upload'`` type. |
 | height | int | Height of a field |
@@ -58,12 +58,28 @@ These properties only apply to some fields.
 
 We invite you to play around with the different field types to see what their effect is.
 
+### Collapsible Sections
+WP Custom Fields allows having collapsible heading within a section. For this, use the heading element.
+
+Pass the IDs of fields you want to hide in the ``choices`` attribute. These fields are hidden unless you click the heading. This will show the fields. The following array is an example configuration:
+
+```php
+array(
+    'default'       => '',
+    'id'            => 'some_heading',
+    'title'         => __('Collapsible Heading', 'wp-custom-fields'),
+    'description'   => __('Just some random description', 'wp-custom-fields'),
+    'choices'       => ['id_of_hidden_field', 'another_id_of_hidden_field'],
+    'type'          => 'heading',
+),
+```
+
 ### Custom Styling & Refreshing with postMessage
-WP Custom Fields allows to transfer the values of field to custom styling. 
+WP Custom Fields allows transferring the values of the field to custom styling. 
 
 It also has some built-in functions to refresh the customizer partially. It allows to dynamically add content or styling without a full refresh of the customizer preview window. 
 
-For now, this is supported for textual content and color picker fields. This is done by setting the ``'transfer'`` property of a field to ``'postMessage'``.
+For now, this is supported for textual content and colour picker fields. This is done by setting the ``'transfer'`` property of a field to ``'postMessage'``.
 
 The following example of a field array changes the background colour of the element with the class 'header' while using the customizer.
 ```php
@@ -90,16 +106,16 @@ The following example of a field array inserts the content in the element with t
 ),
 ```
 
-If selector is not a string, it accepts the following properties:
+If the selector is not a string, it accepts the following properties:
 
 | key | type | description |
 | --- | ---- | ----------- |
 | selector | string | The selector, such as ``'.site-header'``. | 
 | property | string | A custom property to style, such as  ``'background-color'``. | 
-| html | boolean | Whether to output the values of a given field as html to the given selector. | 
-| attr | string | The name of a custrom attribute of to which you want to add the customizer field value. This allows to change attributes such as 'href' using partial refresh with 'postMessage' | 
+| HTML | boolean | Whether to output the values of a given field as HTML to the given selector. | 
+| attr | string | The name of a custom attribute of to which you want to add the customizer field value. This allows changing attributes such as 'href' using partial refresh with 'postMessage' | 
 
-If the selector key is a string, such as ``'.site-header'``, it will use the default output of the field to match it with the styles for the given selector. For example, if you have a colorpicker field with a selector value of ``'.site-header'``, it will result in the following styling rule: ``'.site-header { color: $fieldValue; }'``. 
+If the selector key is a string, such as ``'.site-header'``, it will use the default output of the field to match it with the styles for the given selector. For example, if you have a color picker field with a selector value of ``'.site-header'``, it will result in the following styling rule: ``'.site-header { color: $fieldValue; }'``. 
 
 &nbsp;
 ## Examples
