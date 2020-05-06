@@ -271,7 +271,8 @@ These are the unique properties of the heading field.
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
-| subtitle | string | Adds an optional subtitle under the heading. |
+| collapse | array | Adds an array of field ids that should be collapsed. These fields will be hidden, unless you click the heading. The heading will also have an arrow indicator, indicating a collapsible section. Can be used to create collapsible sections. |
+| subtitle| string | Adds an optional subtitle under the heading. |
 
 ### Output of a Heading Field
 The heading field does not save any data.
