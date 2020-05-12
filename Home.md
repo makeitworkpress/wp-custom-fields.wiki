@@ -13,11 +13,71 @@ WP Custom Fields also allows to output data from some of its fields to CSS styli
 
 &nbsp;
 ## Installation
-Include the src code within your theme or plugin. Load the required files using an autoloader, either manually or through composer. We also have a [sample autoloader available at GitHub](https://github.com/makeitworkpress/wp-autoload). You can also read more about autoloading in [the readme of wp-autoload](https://github.com/makeitworkpress/wp-autoload). 
+Include the src code within your theme or plugin. Load the required files using an autoloader, either manually or through composer. 
+
+We also have a [sample autoloader available at GitHub](https://github.com/makeitworkpress/wp-autoload). You can also read more about autoloading in [the readme of wp-autoload](https://github.com/makeitworkpress/wp-autoload). Please aware that you still need to adapt this autoloader to the folder structure of your project.
 
 If you are not using an autoloader, you have to manually require all .php files within the src/ and src/fields/ folder.
 
-&nbsp;
+
+### Manual autoloading using composer
+If you are using a manual autoloader, but load the package using composer, please use the following set-up:
+
+```php
+/**
+ * Registers the autoloading\
+ */
+spl_autoload_register( function($classname) {
+    
+    // Loads any class placed within the classes folder, and namespaced correctly
+    $class      = str_replace( '\\', DIRECTORY_SEPARATOR, str_replace( '_', '-', strtolower($classname) ) );
+    $classes    = dirname(__FILE__) .  DIRECTORY_SEPARATOR . 'classes' . DIRECTORY_SEPARATOR . $class . '.php';
+    
+    // Loads classes from the vendor/makeitworkpress folder using autoloading
+    $vendor     = str_replace( 'makeitworkpress' . DIRECTORY_SEPARATOR, '', $class );
+    $vendor     = 'makeitworkpress' . DIRECTORY_SEPARATOR . preg_replace( '/\//', '/src/', $vendor, 1 ); // Replace the first slash for the src folder
+    $vendors    = dirname(__FILE__) .  DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . $vendor . '.php';
+
+    // Check if the files exist
+    if( file_exists($classes) ) {
+        require_once( $classes );
+    } elseif( file_exists($vendors) ) {
+        require_once( $vendors );    
+    }
+   
+} );
+```
+
+Your composer.json placed in the root of your project should look at least like this:
+```json
+{
+    "name": "vendor/package,
+    "description": "Your description",
+    "repositories": [              
+        {
+            "type": "vcs",
+            "url": "https://github.com/makeitworkpress/wp-custom-fields.git"
+        }             
+    ],
+    "require": {
+        "php": ">=5.3",
+        "makeitworkpress/wp-custom-fields": "dev-master"
+    },
+    "license": "GPL",
+    "homepage": "https://github.com/name/repo/",
+    "authors": [ 
+        {
+            "name": "Author Name",
+            "email": "hello@name.domain",
+            "homepage": "https://name.domain"
+
+        } 
+    ]          
+}
+```
+
+You can install and update packages from repositories in composer using the ``composer update --prefer-dist`` command in your command-line, browsed through the respective project.
+
 ## Create an Instance
 Before you can add fields, you have to create an instance of the WP_Custom_Fields framework in the following manner:
 ```php
