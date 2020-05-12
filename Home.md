@@ -51,7 +51,7 @@ spl_autoload_register( function($classname) {
 Your composer.json placed in the root of your project should look at least like this:
 ```json
 {
-    "name": "vendor/package,
+    "name": "vendor/package",
     "description": "Your description",
     "repositories": [              
         {
