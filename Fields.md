@@ -374,7 +374,8 @@ The data from radio button is stored as a string, where the string matches the s
 
 &nbsp;
 ## Repeatable
-Displays a group of fields which can be repeated. These fields are also sortable.
+Displays a group of fields which can be repeated. These fields are also sortable. 
+Repeatable fields can not be nested yet.
 
 ### Unique Properties
 These are the unique properties of a repeatable field:
