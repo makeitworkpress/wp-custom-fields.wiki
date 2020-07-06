@@ -177,7 +177,7 @@ $fields->add( 'options', array(
                             )
                         )    
                     )
-                )               
+                ),               
                 array(
                     'id'            => 'field15',
                     'title'         => __('Example Title', 'wp-custom-fields'),
