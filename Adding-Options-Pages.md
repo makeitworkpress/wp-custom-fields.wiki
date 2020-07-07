@@ -6,6 +6,8 @@ $fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance();
 $fields->add( 'options', $values );
 ``` 
 
+This will add a general options page to your WordPress website admin area. It is also possible to add an options page to a multisite network admin area using the context argument.
+
 &nbsp;
 ## Group Setting Properties
 On the highest level, an options group may have the following keys. 
