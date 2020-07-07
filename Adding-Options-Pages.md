@@ -16,10 +16,11 @@ On the highest level, an options group may have the following keys.
 | id | string | The id of the options page (required). This is the name under which the option will be saved, as well as the slug of your options page. |
 | menu_title | string | The title used in the menu (required) |
 | capability | string | The [capability](https://codex.wordpress.org/Roles_and_Capabilities#Administrator), such as ``'manage_options'`` (required). |
-| location | string | The optional location of the options page within the dashboard menu. Defaults to ``'menu'``. Supports ``'menu'``, ``'submenu'``, ``'dashboard'``, ``'posts'``, ``'media'``, ``'links'``, ``'pages'``, ``'comments'``, ``'theme'``, ``'users'``, ``'management'`` or ``'options'``. |
-| menu_position | int | The position in the WordPress admin menu. A higher value is lower down in the menu. Required if the location is set to ``'menu'``. |
+| context | string | The optional multisite context. If set to ``'network'``, this options page will be added in the Network Admin dashboard instead of each site in the multisite network. |
+| location | string | The optional location of the options page within the dashboard menu. Defaults to ``'menu'``. Supports ``'menu'``, ``'submenu'``, ``'dashboard'``, ``'posts'``, ``'media'``, ``'links'``, ``'pages'``, ``'comments'``, ``'theme'``, ``'users'``, ``'management'`` or ``'options'``. Network (multisite) option pages support ``'menu'``, ``'theme'``, ``'users'``, ``'submenu'`` and ``'dashboard'`. |
+| menu_position | int | The position in the WordPress admin menu. A higher value is lower down on the menu. Required if the location is set to ``'menu'``. |
 | menu_icon | string | The [dashicon icon](https://developer.wordpress.org/resource/dashicons/#universal-access-alt) for the menu, such as ``''dashicons-admin-generic''``. Required if the location is set to ``'menu'``. |
-| slug | string | The parent slug under which a sub menu page is added. Required if the location is set to ``'submenu'``. |
+| slug | string | The parent slug or template file name under which a sub-menu page is added. Required if the location is set to ``'submenu'``. Can also be used to add option pages for multisitepages such as ``'settings.php'`` and ``'sites.php'``. |
 | class | string | An optional class for this page. Also supports ``'tabs-left'`` to display tabs to the left. |
 | sections | array | The sections, which each have a group of fields. |
 
