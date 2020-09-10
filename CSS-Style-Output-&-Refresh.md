@@ -35,13 +35,29 @@ It is also possible to specify the CSS property you want to target and set a cus
 | key | type | description |
 | --- | ---- | ----------- |
 | selector | string | The selector, such as ``'.site-header'``. | 
-| property | string | A custom property to style, such as  ``'background-color'``. Supports ``'colorpicker'``, ``'dimension'`` and ``'dimensions'`` fields | 
+| property | string | A custom property to style, such as  ``'background-color'``. Works best with ``'colorpicker'``, ``'dimension'`` and ``'dimensions'`` fields. | 
 | max-width| string | Sets the media query using max-width. Overwrites min-width, you can't have both selectors yet. |
 | min-width| string | Sets the media query using min-width. |
 | HTML | boolean | Whether to output the values of a given field as HTML to the given selector. Only applies to the customizer. | 
 | attr | string | The name of a custom attribute of to which you want to add the customizer field value. This allows changing attributes such as ``'href'`` using partial refresh with ``'postMessage'``. Only applies to the customizer. | 
 
 If the selector key is a string, such as ``'.site-header'``, it will use the default output of the field to match it with the styles for the given selector. For example, if you have a colour-picker field with a selector value of ``'.site-header'``, it will result in the following styling rule: ``'.site-header { color: $fieldValue; }'``. 
+
+The following sets the background-color for .site-header, with only for screens with a max-width of 1024px;
+```php
+[
+    'default'       => '',
+    'selector'      => [
+        'selector'  => '.site-header',
+        'property'  => 'background-color',
+        'max-width' => '1024px',
+    ]
+    'id'            => 'colorpicker_id_other_field',
+    'title'         => __('Example Color', 'wp-custom-fields'),
+    'description'   => __('Add an example color', 'wp-custom-fields'),
+    'type'          => 'colorpicker',
+],
+```
 
 ## Customizer Refresh
 It also has some built-in functions to refresh fields for the customizer partially. It allows to dynamically add content or styling without a full refresh of the customizer preview window. 
