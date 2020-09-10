@@ -2,6 +2,7 @@
 * [Adding Options Pages](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Options-Pages)
 * [Adding Custom Metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes)
 * [Adding Customizer Settings](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings)
+* [CSS Output & Customizer Refresh](https://github.com/makeitworkpress/wp-custom-fields/wiki/CSS-Style-Output-&-Customizer-Refresh)
 * [Fields](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields)
   * [Section Properties](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#section-properties)
   * [Common Field Properties](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#common-field-properties)
