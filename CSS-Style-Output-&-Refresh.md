@@ -1,6 +1,6 @@
 WP Custom Fields allows transferring the values of the field to custom styling for Customizer, Meta and Option Fields. 
 
-## Style Output
+## Defining Style Output
 A number of fields have the possibility to output their values as CSS. Outputting is done by specifying the given selector using the ``'selector'`` property for a field:
 ```php
 [
@@ -14,20 +14,30 @@ A number of fields have the possibility to output their values as CSS. Outputtin
 ```
 The above is the array of settings for a single field. The above will change the color (text-color) for the element indicated with .header (the class). 
 
-The following fields are supported, and they output the specified properties:
-| field | default CSS output |
+## Supported Fields
+The following fields are supported, and they output the specified properties by defaylt:
+| field | default CSS properties |
 | ----- | ------------------- |
-| ``'background'`` | ------------------- | 
-``'background'``, ``'background'``, ``'background'``, ``'background'``, ``'background'``, ``'background'``, ``'background'``|
+| ``'background'`` | background-image, background-color, background-repeat, background-attachment and background-size | 
+| ``'boxshadow'`` | box-shadow | 
+| ``'colorpicker'`` | color | 
+| ``'dimension'`` | padding | 
+| ``'dimensions'`` | padding | 
+| ``'media'`` | background-image | 
+| ``'cropped-image'`` (customizer only) | background-image | 
+| ``'image'`` (customizer only) | background-image | 
+| ``'upload'`` (customizer only) | background-image | 
+| ``'typography'`` | font-family, font-size, line-height, font-weight, color |
 
-It is also possible to specify the CSS property you want to target and set a custom query. f the selector is not a string, it accepts the following properties:
+## Custom Selector Properties
+It is also possible to specify the CSS property you want to target and set a custom query. By default, ``'selector'`` is a string matching the CSS selector you want to target, but it can also be an array. If the selector is not a string, it accepts the following properties:
 
 | key | type | description |
 | --- | ---- | ----------- |
 | selector | string | The selector, such as ``'.site-header'``. | 
-| property | string | A custom property to style, such as  ``'background-color'``. | 
-| min-width| string | A custom property to style, such as  ``'background-color'``. |
-| max-width| string | A custom property to style, such as  ``'background-color'``. |
+| property | string | A custom property to style, such as  ``'background-color'``. Supports ``'colorpicker'``, ``'dimension'`` and ``'dimensions'`` fields | 
+| max-width| string | Sets the media query using max-width. Overwrites min-width, you can't have both selectors yet. |
+| min-width| string | Sets the media query using min-width. |
 | HTML | boolean | Whether to output the values of a given field as HTML to the given selector. Only applies to the customizer. | 
 | attr | string | The name of a custom attribute of to which you want to add the customizer field value. This allows changing attributes such as ``'href'`` using partial refresh with ``'postMessage'``. Only applies to the customizer. | 
 
