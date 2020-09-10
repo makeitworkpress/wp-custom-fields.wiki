@@ -75,7 +75,7 @@ array(
 ```
 
 ### Custom Styling & Refreshing with postMessage
-This section is moved to the page [CSS Style Output](https://github.com/makeitworkpress/wp-custom-fields/wiki/CSS-Style-Output). You'll find everything concerning partial refreshing and customizer fields there. 
+This section is moved to the page [CSS Style Output](https://github.com/makeitworkpress/wp-custom-fields/wiki/CSS-Style-Output-&-Customizer-Refresh). You'll find everything concerning partial refreshing and customizer fields there. 
 
 &nbsp;
 ## Examples
