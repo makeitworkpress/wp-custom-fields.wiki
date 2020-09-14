@@ -8,7 +8,7 @@ Customizer fields have a slightly different approach. You can find their configu
 
 &nbsp;
 ## Section Properties
-Fields are placed in sections, which may reflect a tab or a panel in the Customizer. A section has the following properties:
+Fields are placed in sections, which may reflect a tab in any location or a panel in the Customizer. A section has the following properties:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
@@ -276,6 +276,19 @@ These are the unique properties of the heading field.
 
 ### Output of a Heading Field
 The heading field does not save any data.
+
+&nbsp;
+## HTML
+Displays any html, filtered by [wp_kses](https://developer.wordpress.org/reference/functions/wp_kses/). 
+### Unique Properties
+These are the unique properties of the heading field.
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| html | string | The HTML string that is being rendered by this field. |
+
+### Data Output of a HTML Field
+The HTML field does not save any data.
 
 &nbsp;
 ## Icons
