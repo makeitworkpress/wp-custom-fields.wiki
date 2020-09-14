@@ -19,6 +19,7 @@
   * [Editor](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#editor)
   * [Export](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#export)
   * [Heading](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#heading)
+  * [HTML](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#html)
   * [Icons](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#icons)
   * [Input](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#input)
   * [Location](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#location)
