@@ -76,7 +76,7 @@ Your composer.json placed in the root of your project should look at least like 
 }
 ```
 
-You can install and update packages from repositories in composer using the ``composer update --prefer-dist`` command in your command-line, browsed through the respective project.
+You can install and update packages from repositories in composer using the ``composer update --prefer-dist`` command in your command-line, obviously being in the right folder.
 
 ## Create an Instance
 Before you can add fields, you have to create an instance of the WP_Custom_Fields framework in the following manner:
@@ -86,7 +86,7 @@ $fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance();
 
 If you are going to use the location field, you have to add your google maps api key to the instance in the following way:
 ```php
-$fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance( array('google_maps_key' => 'your_google_maps_key') );
+$fields = MakeitWorkPress\WP_Custom_Fields\Framework::instance( ['google_maps_key' => 'your_google_maps_key'] );
 ```
 
 More information on modifying this instance can be found on the [Instance Page](https://github.com/makeitworkpress/wp-custom-fields/wiki/Modifying-The-Instance) of this wiki.
@@ -137,7 +137,7 @@ The possible parameters for each section and field are explained in the [fields 
 The custom fields obviously allow storing custom data to the database.
 
 ### Option Pages
-By default, the data is stored the id of the registered set of options, customizer settings or metaboxes. In the above example, the data saved can be retrieved by:
+By default, the data is stored the id of the registered set of options, customizer settings or meta boxes. In the above example, the data saved can be retrieved by:
 ```php
 get_option( 'wp_custom_fields_options' );
 ```
@@ -155,7 +155,7 @@ For a metabox, data can be accessed by default through the following example, wh
 get_post_meta( $id, 'id_of_your_metaboxes', true );
 ```
 
-More options for accessing metabox data can be found under [Adding Custom Metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes).
+More options for accessing meta box data can be found under [Adding Custom Metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes).
 
 ### Customizer Settings
 For customizer settings, this can be done by default in the following way, where ``'id_of_your_customizer_settings'`` is the top level id for your registered customizer settings:
