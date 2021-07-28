@@ -57,7 +57,8 @@ The background fields displays an upload field for a custom background image, a 
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
-| labels | array | Custom labels for our WP Media Modal. Should be in the following format: ``['add' => __('Label for the addition button'), 'button' => __('Label for the Media Modal insert button'), 'title' => __('Title on top of the Media Modal')]`` |
+| labels | array | Optional custom labels for our WP Media Modal. Should be in the following format: ``['add' => __('Label for the addition button'), 'button' => __('Label for the Media Modal insert button'), 'title' => __('Title on top of the Media Modal')]`` |
+| properties | array | Custom properties for our box-shadow fields, following the properties as defined in the configurations for the background field (see src/fields/background.php). Allows for translations or adjustment of properties. |
 
 ### Output of a Background Field
 The background field stores its data in the following keys:
