@@ -332,7 +332,10 @@ The data is stored as a string.
 Displays a google map with an autosuggest field in which a location can be entered. Also, the street address, house number, postal code and city can be entered manually. This field requires to have a [Google Maps API key registered](https://github.com/makeitworkpress/wp-custom-fields/wiki#create-a-instance) upon initialization of the framework.
 
 ### Unique Properties
-This field does not have any unique properties.
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| labels | array | Optional custom labels for the various labels above location fields. Default to the labels set in configurations of the field file, in src/fields/location.php. |
+| search | string | Optional custom placeholder for the search field, defaults to ``'Search for a location'`` |
 
 ### Output of a Location Field
 The data of a location field is stored as an array with the following keys:
