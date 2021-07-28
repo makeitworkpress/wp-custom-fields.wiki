@@ -103,7 +103,9 @@ Displays a selection of fields for saving boxshadow settings.
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
-| labels | array | Custom labels for our boxshadow field. Should be in the following format: ``['color' => __('Label above boxshadow color. Defaults to Boxshadow Color.'), 'dimensions' => __('Label above boxshadow dimensions. Defaults to Boxshadow X-Offset, Y-Offset, Blur and Spread.'), 'placeholder' => __('Label within boxshadow type dropdown. Defaults to Select Type.'), 'type' => __('Label above boxshadow type. Defaults to Boxshadow Type.')]`` |
+| labels | array | Optional custom labels for our boxshadow field. Should be in the following format: ``['color' => __('Label above boxshadow color. Defaults to Boxshadow Color.'), 'dimensions' => __('Label above boxshadow dimensions. Defaults to Boxshadow X-Offset, Y-Offset, Blur and Spread.'), 'placeholder' => __('Label within boxshadow type dropdown. Defaults to Select Type.'), 'type' => __('Label above boxshadow type. Defaults to Boxshadow Type.')]`` |
+| types | array | Optional custom options for the type of boxshadow, defaults to ``[ '' => __('Default', 'wpcf'), 'inset' => __('Inset', 'wp-custom-fields') ]``
+| pixels | array | Optional custom options for the box-shadow x-position, y-position, blur and spread, defaults to ``['x' => __('x-offset', 'wpcf'), 'y' => __('y-offset', 'wpcf'), 'blur' => __('blur', 'wpcf'), 'spread' => __('spread', 'wpcf')]``
 
 ### Output of a Boxshadow Field
 The data from a boxshadow field is stored in the following keys:
