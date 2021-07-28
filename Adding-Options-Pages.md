@@ -25,6 +25,8 @@ On the highest level, an options group may have the following keys.
 | slug | string | The parent slug or template file name under which a sub-menu page is added. Required if the location is set to ``'submenu'``. Can also be used to add option pages for multisitepages such as ``'settings.php'`` and ``'sites.php'``. |
 | class | string | An optional class for this page. Also supports ``'tabs-left'`` to display tabs to the left. |
 | sections | array | The sections, which each have a group of fields. |
+| labels | array | Optional labels for changing the text in save, restore and reset buttons. Defaults to ``['save' => __( 'Save Settings', 'wpcf' ), 'reset' => __( 'Reset Settings', 'wpcf' ), 'restore' => __( 'Restore Settings', 'wpcf' )]`` |
+| messages | array | Optional custom success messages. Defaults to ``['update' => __( 'Settings saved!', 'wpcf' ), 'reset' => __( 'All settings are reset.', 'wpcf' ), 'restore' => __( 'Settings restored for this section', 'wpcf' ), 'import' => __('Settings Imported!', 'wpcf')]`` |
 
 
 &nbsp;
