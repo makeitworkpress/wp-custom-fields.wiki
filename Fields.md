@@ -317,11 +317,12 @@ These are the unique properties of an input field.
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
-| class | string | A class for the input field. Defaults to ``'regular-text'`` and ``'small-text'`` for number fields. |
+| class | string | Deprecated, and no longer used. Now replaced by the style key. |
 | max | int | The maximum value of the input field. Used for ``number`` and ``range`` input types. |
 | min | int | The minimum value of the input field. Used for ``number`` and ``range`` input types. |
 | readonly | boolean | Makes the field read-only if set to ``true``. |
 | step | int | The steps in which a value can be increased, for example ``1`` or ``0.1``. Used for ``number`` and ``range`` input types. |
+| style | string | A style class for the input field. Defaults to ``'regular-text'`` and ``'small-text'`` for number fields. |
 | subtype | int | The optional HTML5 input type. Supports ``email``, ``number``, ``range``, ``tel``, ``text``, ``url``. |
 
 ### Output of an Input Field
