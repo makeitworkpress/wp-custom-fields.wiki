@@ -21,10 +21,11 @@ Fields are placed in sections, which may reflect a tab in any location or a pane
 
 &nbsp;
 ## Common Field Properties
-The following properties are common for each field.
+The following properties are common for each field. However, not all of these apply to fields added within the customizer.
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
+| class | string | An optional class for the field. |
 | columns | string | The column width of this field. Accepts ``full``, ``three-fourth``, ``two-third``, ``half``, ``third``, ``fourth``. |
 | default| string or array | The default values for this field. |
 | description | string | The description for this field |
