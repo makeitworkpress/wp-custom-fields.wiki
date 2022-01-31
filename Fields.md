@@ -421,6 +421,7 @@ These are the unique properties of a select field:
 
 | Key | Type | Description |
 | --- | ---- | ----------- |
+| mode | string | The mode for the field, either ``'advanced'`` or ``'plain'``. Determines if Select2.js is used to render the field (when set to ``'advanced'``, it is). Defaults to ``'advanced'``.  |
 | multiple | boolean | Whether to allow the selection of multiple options or not. |
 | options | array | The array of options formatted as ``[option_value => __(Option Label)]`` |
 | object| string | Allows filling the select field with data from users, posts or taxonomies. Accepts ``'posts'``, ``'term'`` or ``'user'`` .  |
