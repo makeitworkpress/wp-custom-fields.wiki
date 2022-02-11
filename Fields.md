@@ -406,7 +406,7 @@ These are the unique properties of a repeatable field:
 | add | string | The label for adding a group. Defaults to ``__('Add Group', 'wp-custom-fields')``. |
 | remove | string | The label for removing a group. Defaults to ``__('Remove Group', 'wp-custom-fields')``. |
 | closed | boolean | If set to true, collapses a repeatable group by default. |
-| narrow | boolean | If set to true, creates a narrow view of the group. This removes all descriptions and titles for fields and narrows down padding of the group and fields. Very useful for table like displays. |
+| narrow | boolean | If set to true, creates a narrow view of the group. Very useful for table like displays, especially if you leave out the title and description and only use placeholders. |
 | fields | array | The fields that are in the repeatable group. These are added in the same way as fields are added to sections. |
 | labels | array | Optional custom labels for the repeatable group. Should be in the following format: ``['add' => __('Addition button label.'), 'remove' => __('Remove button label.')]`` |
 
