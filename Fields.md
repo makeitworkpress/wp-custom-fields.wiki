@@ -18,6 +18,7 @@ Fields are placed in sections, which may reflect a tab in any location or a pane
 | id | string | **required** The id of this section |
 | tabs | boolean | To display the tab of a field. With only having one section, this can be set to false to hide the tabs. Defaults to ``true``. |
 | title | string | The title of this section |
+| display_title | boolean | Display the section title above fields. defaults to ``true`` |
 
 &nbsp;
 ## Common Field Properties
