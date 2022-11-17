@@ -13,11 +13,11 @@ On the highest level, a metabox may have the following keys.
 | key | type | description |
 | --- | ---- | ----------- |
 | title | string | The title for the metabox (required) |
-| id | string | The id of the metabox (required). This is the key under which the meta data will be saved. |
+| id | string | The id of the metabox. This is the key under which the meta data will be saved. (required) |
 | screen | string or array | The [screen](https://developer.wordpress.org/reference/functions/add_meta_box/) to add the metabox to. For example a post type (like ``['page', 'post']``). Required if type is ``'post'``. |
 | context | string | The [context](https://developer.wordpress.org/reference/functions/add_meta_box/) of the metabox. Supports ``'normal'``, ``'side'`` or ``'advanced'``. Required if type is ``'post'``. |
 | priority | string | The [priority](https://developer.wordpress.org/reference/functions/add_meta_box/) of the metabox. Supports ``'high'``, ``'low'`` or ``'default'``. Required if type is ``'post'``. |
-| type | string | The type of meta box to add. Accepts ``'post'``, ``'term'`` or ``'user'``. Defaults to ``'post'``. |
+| type | string | The type of meta box to add. Accepts ``'post'``, ``'term'`` or ``'user'``. (required) |
 | taxonomy | string | The taxonomy to add the metabox to. Required if type is ``'term'``. |
 | single | boolean | If this value is set to ``true``, saves the values by each field id instead of the id of the metabox. Thus, the value of each field are saved under their own metakey. |
 | class | string | An optional class for this page. Also supports ``'tabs-left'`` to display tabs to the left. |
