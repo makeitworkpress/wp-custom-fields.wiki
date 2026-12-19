@@ -12,6 +12,7 @@ On the highest level, a customizer may have the following properties:
 | id | string | The id of customizer settings. This is the key under which the data will be saved. (required) |
 | sections | array | The sections, which each have a group of fields. |
 | option | string | Defines where data is saved. By default, this is saved in the options table as a theme mod. Accepts ``'option'`` or ``'theme_mod'``. Defaults to ``'theme_mod'``. |
+| save_defaults | boolean | Whether the default values of untouched fields are stored after the customizer is saved. Defaults to ``true``. See [Default Values](https://github.com/makeitworkpress/wp-custom-fields/wiki#default-values). |
 | panel | boolean | Whether to group the sections under the main panel or add them to the customizer directly. If panel is not set, or set to false, the sections will be added to the existing customizer screen. |
 
 &nbsp;

@@ -35,7 +35,7 @@ The following properties are common for each field. However, not all of these ap
 | name | string | Optional name for this field. By default, the ``name`` is similar to the ``id``. |
 | placeholder | string | Optional placeholder for this field. Supported by many field types such as input, select and textarea. |
 | title | string | The title of this field |
-| type | string | **required** The field type. Supports ``'background'``, ``'border'``, ``'boxshadow'``, ``'button'``, ``'checkbox'``, ``'code'``,, ``'colorpicker'``, ``'dimensions'``, ``'divider'``, ``'editor'``, ``'export'``, ``'gallery'``, ``'heading'``, ``'icons'``, ``'input'``, ``'location'``, ``'media'``, ``'radio'``, ``'repeatable'``, ``'select'``, ``'slider'``, ``'textarea'``, ``'typography'``  |
+| type | string | **required** The field type. Supports ``'background'``, ``'border'``, ``'boxshadow'``, ``'button'``, ``'checkbox'``, ``'code'``, ``'colorpicker'``, ``'datepicker'``, ``'dimension'``, ``'dimensions'``, ``'divider'``, ``'editor'``, ``'export'``, ``'heading'``, ``'html'``, ``'icons'``, ``'input'``, ``'location'``, ``'media'``, ``'radio'``, ``'repeatable'``, ``'select'``, ``'slider'``, ``'textarea'``, ``'typography'``  |
 
 &nbsp;
 ## CSS Styling from Field Properties
@@ -140,6 +140,9 @@ These are the unique properties of a button field:
 ### Output of a Button Field
 The button field does not store any data by default.
 
+### Security
+The button posts ``data`` and a ``nonce`` to your ``wp_ajax_{action}`` handler. Your handler must verify both the nonce and the capabilities of the user, for example with ``check_ajax_referer( 'wp-custom-fields', 'nonce' )`` and ``current_user_can( 'manage_options' )``. If ``message`` is enabled, the response ``data`` is displayed as HTML, so escape anything that is not trusted.
+
 &nbsp;
 ## Checkbox
 The checkbox field renders one or more checkboxes. 
@@ -176,7 +179,7 @@ These are the unique properties for a code field:
 
 
 ### Output of a Code Field
-The output is a string of the contents of the code field.
+The output is a string of the contents of the code field. The value is filtered with ``wp_kses``: ``<script>`` and ``<style>`` tags are only kept for users with the ``unfiltered_html`` capability. The allowed tags can be adjusted with the ``wpcf_code_field_allowed_tags`` filter.
 
 &nbsp;
 ## Colorpicker
@@ -234,6 +237,23 @@ The data from a dimensions field is stored in the following keys:
 | unit | The unit for the dimension, such as ``'px'`` |
 
 If the borders property is set to all, the above data is stored under ``top``, ``right``, ``left`` and ``bottom`` keys respectively.
+
+&nbsp;
+## Dimension
+The single version of the dimensions field: a number field with a unit select field. It is also used for each side of a dimensions field.
+
+### Unique Properties
+These are the unique properties of a dimension field:
+
+| Key | Type | Description |
+| --- | ---- | ----------- |
+| step | float | The steps in the number field. Defaults to 1. |
+| units | array | Set this to a custom array of units to overwrite the default units. |
+| icon | string | An optional material icon shown before the field. |
+| label | string | An optional label shown before the field. |
+
+### Output of a Dimension Field
+The data is stored as an array with the keys ``amount`` and ``unit``.
 
 &nbsp;
 ## Divider
@@ -426,9 +446,9 @@ These are the unique properties of a select field:
 | mode | string | The mode for the field, either ``'advanced'`` or ``'plain'``. Determines if Select2.js is used to render the field (when set to ``'advanced'``, it is). Defaults to ``'advanced'``.  |
 | multiple | boolean | Whether to allow the selection of multiple options or not. |
 | options | array | The array of options formatted as ``[option_value => __(Option Label)]`` |
-| object| string | Allows filling the select field with data from users, posts or taxonomies. Accepts ``'posts'``, ``'term'`` or ``'user'`` .  |
+| object| string | Allows filling the select field with data from users, posts or taxonomies. Accepts ``'post'``, ``'term'`` or ``'user'`` (``'posts'``, ``'terms'`` and ``'users'`` also work, but relational fields need the singular form).  |
 | source | string | Defines from which post type or taxonomy options should be load, such as ``'post'``, ``'page'`` or ``'category'``. Is not required if the object property is set to ``'user'``.  |
-| relational | boolean | Makes this field relational if used as a post, term or user metabox, meaning it will automatically update the selected target posts, terms or users with itself. Requires object and eventually source to be set and can only be used within custom post, user and term metaboxes. |
+| relational | boolean | Makes this field relational if used as a post, term or user metabox, meaning it will automatically update the selected target posts, terms or users with itself. Requires object (equal to the metabox type) and, for posts and terms, a source of the same post type or taxonomy as the metabox. Can only be used within custom post, user and term metaboxes. |
 
 ### Output of a Select Field
 The data for this field is saved as a string, or as an array of option values if multiple is set to true.

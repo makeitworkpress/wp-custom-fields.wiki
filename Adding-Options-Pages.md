@@ -25,8 +25,25 @@ On the highest level, an options group may have the following keys.
 | slug | string | The parent slug or template file name under which a sub-menu page is added. Required if the location is set to ``'submenu'``. Can also be used to add option pages for multisitepages such as ``'settings.php'`` and ``'sites.php'``. |
 | class | string | An optional class for this page. Also supports ``'tabs-left'`` to display tabs to the left. |
 | sections | array | The sections, which each have a group of fields. |
-| labels | array | Optional labels for changing the text in save, restore and reset buttons. Defaults to ``['save' => __( 'Save Settings', 'wpcf' ), 'reset' => __( 'Reset Settings', 'wpcf' ), 'restore' => __( 'Restore Settings', 'wpcf' )]`` |
-| messages | array | Optional custom success messages. Defaults to ``['update' => __( 'Settings saved!', 'wpcf' ), 'reset' => __( 'All settings are reset.', 'wpcf' ), 'restore' => __( 'Settings restored for this section', 'wpcf' ), 'import' => __('Settings Imported!', 'wpcf')]`` |
+| labels | array | Optional labels for the save, restore and reset buttons and their confirmations. Supports the keys ``save`` (defaults to ``'Save Settings'``), ``restore`` (``'Restore Section'``), ``restore_confirm``, ``reset`` (``'Reset All Settings'``) and ``reset_confirm``. See [Buttons](#buttons) below. |
+| messages | array | Optional custom success messages. Defaults to ``['update' => __( 'Settings saved!', 'wpcf' ), 'reset' => __( 'All settings are reset.', 'wpcf' ), 'restore' => __( 'Settings restored for this section.', 'wpcf' ), 'import' => __('Settings Imported!', 'wpcf')]`` |
+| save_defaults | boolean | Whether the default values of the fields are saved to the database. Defaults to ``true``. See [Default Values](https://github.com/makeitworkpress/wp-custom-fields/wiki#default-values). |
+
+&nbsp;
+## Buttons
+Option pages have a save button, a restore button which restores the default values of the current section, and a reset button which resets all settings of the page. Restoring and resetting ask for a confirmation first. Pressing enter in a field always saves the settings; it never restores or resets them.
+
+The texts of the buttons and confirmations can be changed with the ``labels`` property:
+
+```php
+'labels' => [
+    'save'            => __('Save Settings', 'textdomain'),
+    'restore'         => __('Restore Section', 'textdomain'),
+    'restore_confirm' => __('Restore the default settings of this section?', 'textdomain'),
+    'reset'           => __('Reset All Settings', 'textdomain'),
+    'reset_confirm'   => __('Reset all settings to their defaults?', 'textdomain'),
+],
+```
 
 
 &nbsp;

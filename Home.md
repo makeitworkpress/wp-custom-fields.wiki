@@ -12,12 +12,20 @@ Options are divided into sections, which are tabbed by default. Please view the 
 WP Custom Fields also allows to output data from some of its fields to CSS styling on the front-end.
 
 &nbsp;
+## Requirements
+* PHP 7.1 or higher (PHP 8.x is supported)
+* WordPress 5.9 or higher
+
+&nbsp;
 ## Installation
 Include the src code within your theme or plugin. Load the required files using an autoloader, either manually or through composer. 
 
 We also have a [sample autoloader available at GitHub](https://github.com/makeitworkpress/wp-autoload). You can also read more about autoloading in [the readme of wp-autoload](https://github.com/makeitworkpress/wp-autoload). Please aware that you still need to adapt this autoloader to the folder structure of your project.
 
-If you are not using an autoloader, you have to manually require all .php files within the src/ and src/fields/ folder.
+If you are not using an autoloader, you have to manually require all .php files within the src/ and src/Fields/ folder (including src/Fields/Customizer/).
+
+### Composer autoloading
+The package defines a PSR-4 autoloader for the ``MakeitWorkPress\WP_Custom_Fields\`` namespace, so if you install it with composer, requiring composer's ``vendor/autoload.php`` is enough. The manual set-up below is only needed if you load composer packages with your own autoloader.
 
 
 ### Manual autoloading using composer
@@ -60,7 +68,7 @@ Your composer.json placed in the root of your project should look at least like 
         }             
     ],
     "require": {
-        "php": ">=5.3",
+        "php": ">=7.1",
         "makeitworkpress/wp-custom-fields": "dev-master"
     },
     "license": "GPL",
@@ -128,7 +136,7 @@ $fields->add( 'options', array(
 ) );
 ```
 
-How to [add custom metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes), [option pages](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Option-Pages) or [customizer settings](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings) is explained on their respective pages in the wiki.
+How to [add custom metaboxes](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Custom-Metaboxes), [option pages](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Options-Pages) or [customizer settings](https://github.com/makeitworkpress/wp-custom-fields/wiki/Adding-Customizer-Settings) is explained on their respective pages in the wiki.
 
 The possible parameters for each section and field are explained in the [fields page](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields).
 
@@ -162,6 +170,26 @@ For customizer settings, this can be done by default in the following way, where
 ```php
 get_theme_mod( 'id_of_your_customizer_settings' );
 ```
+
+&nbsp;
+## Default Values
+The ``default`` value of a field is shown in the field and also saved to the database, so ``get_option()``, ``get_post_meta()``, ``get_term_meta()``, ``get_user_meta()`` and ``get_theme_mod()`` return the defaults before anything has been saved by hand.
+
+* **Option pages:** a missing option is created with the default values when an administrator loads the admin. Defaults of fields added later are added to an existing option.
+* **Metaboxes:** defaults are saved when a new post, term or user is created (for posts, only for post types in the metabox ``screen``). Existing objects get their values when they are saved.
+* **Customizer:** after the customizer is saved, the defaults of untouched fields are stored as well.
+
+Saved values, including values that were deliberately emptied, are never overwritten. Relational fields are skipped. Add ``'save_defaults' => false`` to an option page, metabox or customizer configuration to disable this, or use the ``wp_custom_fields_save_defaults`` filter (see [Action & Filter Hooks](https://github.com/makeitworkpress/wp-custom-fields/wiki/Action-&-Filter-Hooks)).
+
+&nbsp;
+## Admin Assets
+The framework's styles and scripts are only loaded on screens where it is used: option pages, post edit screens of the post types in a metabox ``screen``, term edit screens of a metabox ``taxonomy``, user profile screens and the customizer (when customizer fields are configured).
+
+The style handles use the ``wpcf-`` prefix: ``wpcf-css``, ``wpcf-material-css``, ``wpcf-font-awesome-css``, ``wpcf-flatpicker-css`` and ``wpcf-select2-css``. They were prefixed ``wpc-`` before (``wpc-css`` clashed with the WP Components stylesheet), so if your theme dequeues one of the old handles, use the new name. Use the ``wp_custom_fields_load_assets`` filter to load the assets on additional screens.
+
+&nbsp;
+## Security
+All output is escaped and all saved values are sanitized per field type. Capabilities are checked for the specific post, term or user that is saved, and every form uses a nonce. See the [Security section of the readme](https://github.com/makeitworkpress/wp-custom-fields#security) for details on imports, the code field, generated CSS, relational fields and the button field.
 
 
 

@@ -22,6 +22,7 @@ On the highest level, a metabox may have the following keys.
 | single | boolean | If this value is set to ``true``, saves the values by each field id instead of the id of the metabox. Thus, the value of each field are saved under their own metakey. |
 | class | string | An optional class for this page. Also supports ``'tabs-left'`` to display tabs to the left. |
 | sections | array | The sections, which each have a group of fields. |
+| save_defaults | boolean | Whether the default values of the fields are saved when a new post, term or user is created. Defaults to ``true``. See [Default Values](https://github.com/makeitworkpress/wp-custom-fields/wiki#default-values). |
 
 &nbsp;
 ## Retrieving Custom Metadata
@@ -52,6 +53,10 @@ If type is set to ``'user'``, data can be retrieved in the following way, where 
 ```php
 $meta = get_user_meta( $user_id, 'metabox_id', true );
 ```
+
+&nbsp;
+## Relational Fields
+A select field with ``'relational' => true`` creates two-way connections between posts of the same post type, terms of the same taxonomy, or users. The field's ``object`` must equal the metabox ``type`` (so ``'post'``, ``'term'`` or ``'user'``, singular), and its ``source`` must match the post type or taxonomy of the metabox, for example ``'object' => 'post'`` and ``'source' => 'page'`` in a metabox for pages. When an object is saved, the selected targets are updated with a link back to it under the same meta key. Relations are only written to existing targets of the configured source that the current user may edit. See the select field on the [Fields page](https://github.com/makeitworkpress/wp-custom-fields/wiki/Fields#select).
 
 &nbsp;
 ## Examples
